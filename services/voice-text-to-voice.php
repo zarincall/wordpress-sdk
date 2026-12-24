@@ -4,7 +4,7 @@
  * تبدیل متن به فایل صوتی
  *
  * @package  ZARINCALL
- * @version  1.0.2
+ * @version  1.1.0
  * @link     https://www.zarincall.ir
  */
 
@@ -21,10 +21,10 @@ if (!function_exists('zarincall_voice_text_to_voice')) {
      * @param string $text        متنی که به صوت تبدیل می‌شود
      * @param int    $save_days   مدت نگه‌داری فایل به روز؛ 0 یعنی فقط تبدیل
      * @param int    $speech_type موتور تبدیل: هوش مصنوعی 1، نسل قبل 2
-     * @param int    $timeout     مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۱۲۰ ثانیه (پردازش زمان‌بر متن و دریافت فایل حجیم)
+     * @param int    $timeout     مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
      * @return array فایل صوتی در $result['data']['VoiceID'] و $result['data']['VoiceBase64']
      */
-    function zarincall_voice_text_to_voice($title, $gender, $text, $save_days, $speech_type, $timeout = 120)
+    function zarincall_voice_text_to_voice($title, $gender, $text, $save_days, $speech_type, $timeout = ZARINCALL_TIMEOUT)
     {
         return zarincall_request('https://ws.zarincall.ir/apiv2/Voice/TextToVoice', [
             'Title'      => (string)$title,

@@ -4,7 +4,7 @@
  * حذف فایل صوتی
  *
  * @package  ZARINCALL
- * @version  1.0.2
+ * @version  1.1.0
  * @link     https://www.zarincall.ir
  */
 
@@ -17,7 +17,7 @@ if (!function_exists('zarincall_voice_delete')) {
      * حذف یک فایل صوتی ذخیره‌شده
      *
      * @param string $voice_id شناسه‌ی فایل صوتی
-     * @param int    $timeout  مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۳۰ ثانیه (سرویس سبک، از تنظیم سراسری)
+     * @param int    $timeout  مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
      * @return array این سرویس فیلد نتیجه ندارد؛ موفق بودن آن در $result['success'] است
      */
     function zarincall_voice_delete($voice_id, $timeout = ZARINCALL_TIMEOUT)

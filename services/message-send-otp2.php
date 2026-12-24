@@ -4,7 +4,7 @@
  * ارسال کد تایید با پیش‌اعلان (OTP2)
  *
  * @package  ZARINCALL
- * @version  1.0.2
+ * @version  1.1.0
  * @link     https://www.zarincall.ir
  */
 
@@ -19,7 +19,7 @@ if (!function_exists('zarincall_message_send_otp2')) {
      * @param string $voice_id شناسه‌ی فایل صوتی پیش‌اعلان
      * @param string $code     کد تاییدی که برای گیرنده خوانده می‌شود
      * @param string $number   شماره‌ی موبایل یا تلفن ثابت گیرنده با صفر ابتدایی
-     * @param int    $timeout  مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۳۰ ثانیه (سرویس سبک، از تنظیم سراسری)
+     * @param int    $timeout  مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
      * @return array شناسه‌ی پیام در $result['data']['MsgID']
      */
     function zarincall_message_send_otp2($voice_id, $code, $number, $timeout = ZARINCALL_TIMEOUT)

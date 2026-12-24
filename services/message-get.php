@@ -4,7 +4,7 @@
  * دریافت اطلاعات پیام صوتی
  *
  * @package  ZARINCALL
- * @version  1.0.2
+ * @version  1.1.0
  * @link     https://www.zarincall.ir
  */
 
@@ -17,7 +17,7 @@ if (!function_exists('zarincall_message_get')) {
      * وضعیت ارسال و تعداد موفق و ناموفق یک پیام
      *
      * @param string $msg_id  شناسه‌ی پیام
-     * @param int    $timeout مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۳۰ ثانیه (سرویس سبک، از تنظیم سراسری)
+     * @param int    $timeout مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
      * @return array اطلاعات پیام در $result['data']['Data']
      */
     function zarincall_message_get($msg_id, $timeout = ZARINCALL_TIMEOUT)

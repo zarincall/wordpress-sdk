@@ -4,7 +4,7 @@
  * بارگذاری فایل صوتی
  *
  * @package  ZARINCALL
- * @version  1.0.2
+ * @version  1.1.0
  * @link     https://www.zarincall.ir
  */
 
@@ -18,10 +18,10 @@ if (!function_exists('zarincall_voice_upload_base64')) {
      *
      * @param string $file_name        نام فایل همراه با پسوند
      * @param string $file_byte_base64 محتوای فایل به‌صورت Base64
-     * @param int    $timeout          مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۱۲۰ ثانیه (ارسال فایل حجیم)
+     * @param int    $timeout          مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
      * @return array شناسه‌ی فایل صوتی در $result['data']['VoiceID']
      */
-    function zarincall_voice_upload_base64($file_name, $file_byte_base64, $timeout = 120)
+    function zarincall_voice_upload_base64($file_name, $file_byte_base64, $timeout = ZARINCALL_TIMEOUT)
     {
         return zarincall_request('https://ws.zarincall.ir/apiv2/Voice/UploadBase64', [
             'FileName'       => (string)$file_name,

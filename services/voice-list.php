@@ -4,7 +4,7 @@
  * فهرست فایل‌های صوتی
  *
  * @package  ZARINCALL
- * @version  1.0.2
+ * @version  1.1.0
  * @link     https://www.zarincall.ir
  */
 
@@ -22,7 +22,7 @@ if (!function_exists('zarincall_voice_list')) {
      * @param int         $page          شماره‌ی صفحه؛ پیش‌فرض 1
      * @param int         $page_size     تعداد در هر صفحه؛ پیش‌فرض 100
      * @param string|null $search        کلیدواژه‌ی جستجو؛ اختیاری
-     * @param int         $timeout       مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۳۰ ثانیه (سرویس سبک، از تنظیم سراسری)
+     * @param int         $timeout       مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
      * @return array فهرست فایل‌های صوتی در $result['data']['DataList']
      */
     function zarincall_voice_list(

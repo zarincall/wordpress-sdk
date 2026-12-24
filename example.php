@@ -4,7 +4,7 @@
  * نمونه استفاده داخل افزونه — این فایل را در افزونه‌ی خود کپی نکنید؛ فقط الگوی آن را ببینید
  *
  * @package  ZARINCALL
- * @version  1.0.2
+ * @version  1.1.0
  * @link     https://www.zarincall.ir
  */
 

@@ -4,7 +4,7 @@
  * ثبت‌نام کاربر
  *
  * @package  ZARINCALL
- * @version  1.0.2
+ * @version  1.1.0
  * @link     https://www.zarincall.ir
  */
 
@@ -23,7 +23,7 @@ if (!function_exists('zarincall_user_sign_up')) {
      * @param string|null $last_name  نام خانوادگی؛ اختیاری
      * @param string|null $company    نام شرکت یا کسب‌وکار؛ اختیاری
      * @param string|null $email      نشانی ایمیل؛ اختیاری
-     * @param int         $timeout    مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۳۰ ثانیه (سرویس سبک، از تنظیم سراسری)
+     * @param int         $timeout    مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
      * @return array شناسه‌ی کاربر در $result['data']['ID']
      */
     function zarincall_user_sign_up(

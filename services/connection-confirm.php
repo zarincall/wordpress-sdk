@@ -4,7 +4,7 @@
  * تایید نشست
  *
  * @package  ZARINCALL
- * @version  1.0.2
+ * @version  1.1.0
  * @link     https://www.zarincall.ir
  */
 
@@ -18,7 +18,7 @@ if (!function_exists('zarincall_connection_confirm')) {
      *
      * @param string $token       توکن موقت دریافت‌شده از Connection/New
      * @param string $verify_code کد پیامک‌شده به کاربر
-     * @param int    $timeout     مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۳۰ ثانیه (سرویس سبک، از تنظیم سراسری)
+     * @param int    $timeout     مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
      * @return array شناسه‌ی نشست در $result['data']['ID']
      */
     function zarincall_connection_confirm($token, $verify_code, $timeout = ZARINCALL_TIMEOUT)

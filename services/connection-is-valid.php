@@ -4,7 +4,7 @@
  * بررسی اعتبار نشست
  *
  * @package  ZARINCALL
- * @version  1.0.2
+ * @version  1.1.0
  * @link     https://www.zarincall.ir
  */
 
@@ -17,7 +17,7 @@ if (!function_exists('zarincall_connection_is_valid')) {
      * بررسی معتبر بودن یک نشست
      *
      * @param string $id      شناسه‌ی نشست
-     * @param int    $timeout مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۳۰ ثانیه (سرویس سبک، از تنظیم سراسری)
+     * @param int    $timeout مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
      * @return array این سرویس فیلد نتیجه ندارد؛ موفق بودن آن در $result['success'] است
      */
     function zarincall_connection_is_valid($id, $timeout = ZARINCALL_TIMEOUT)

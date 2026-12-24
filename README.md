@@ -1,8 +1,12 @@
+<div dir="rtl">
+
 # زرین کال – SDK رسمی وردپرس
+
+نسخه‌ی `1.1.0`
 
 ## ۱. معرفی زرین کال
 
-**زرین کال** پلتفرم تخصصی **پیام صوتی، تماس تعاملی و هوشمند و ارسال کد تایید تلفنی (OTP)** برای کسب‌وکارهاست و همه‌ی این سرویس‌ها را از طریق **یک وب‌سرویس RESTful** در اختیار نرم‌افزار شما می‌گذارد.
+**زرین کال** پلتفرم تخصصی **پیام صوتی، تماس تعاملی و هوشمند و کد تایید تلفنی (OTP)** است که صدای کسب‌وکار شما را در چند ثانیه به مشتریانتان می‌رساند. با یک **وب‌سرویس RESTful**، نرم‌افزار شما مستقیماً با موبایل و تلفن ثابت تماس می‌گیرد؛ از ارسال کد تایید تا اطلاع‌رسانی گروهی و گفت‌وگوی تعاملی. با **پایداری ۹۹.۹٪**، پیام‌های مهم خود را با اطمینان به زرین کال بسپارید. همین امروز رایگان ثبت‌نام کنید و با **تماس هدیه** شروع کنید.
 
 ### ویژگی‌های کلیدی
 
@@ -11,19 +15,19 @@
 - **پیام صوتی تکی و گروهی** برای اطلاع‌رسانی و کمپین‌های تلفنی
 - **تماس تعاملی** با شماره‌گیری مخاطب و پاسخ پیامکی
 - **تماس هوشمند**؛ تبدیل متن به صوت با هوش مصنوعی و برقراری تماس
-- **شروع رایگان با ۱۰۰ تماس هدیه** از پنل `https://my.zarincall.ir`
+- **شروع رایگان با تماس هدیه** از پنل `https://my.zarincall.ir`
 - **کلید به تعداد نامحدود** و امکان **محدودیت IP برای هر کلید**
 - احراز هویت استاندارد **Bearer Token** و ورودی و خروجی **JSON**
 - **نمونه‌کد آماده برای زبان‌های برنامه‌نویسی** در `https://ws.zarincall.ir/code`
 - **محیط تست و مدل‌های JSON** در `https://ws.zarincall.ir/test` و **OpenAPI** در `https://ws.zarincall.ir/json`
 - **مستندات Postman** در `https://documenter.getpostman.com/view/15680541/TzRPjUYw`
-- **۱۱ سال سابقه**، **بیش از ۱۲٬۰۰۰ کسب‌وکار** و **پایداری ۹۹.۹٪**
+- **پایداری ۹۹.۹٪**
 
 ## ۲. ثبت‌نام و دریافت کلید
 
-1. **ثبت‌نام**: در پنل کاربری `https://my.zarincall.ir` حساب رایگان بسازید. حساب جدید **۱۰۰ تماس هدیه** دارد.
+1. **ثبت‌نام**: در پنل کاربری `https://my.zarincall.ir` حساب رایگان بسازید. حساب جدید **تماس هدیه** دارد.
 2. **ساخت کلید**: وارد پنل `https://my.zarincall.ir` شوید و از منوی **وب سرویس ← کلیدها** کلید بسازید. تعداد کلیدها **نامحدود** است و برای هر کلید می‌توانید **محدودیت IP** تعیین کنید.
-3. **قرار دادن کلید در SDK**: کلید را کپی و با `define('ZARINCALL_TOKEN', '...')` در `wp-config.php` (یا `config.php`) تعریف کنید، سپس به بخش ۳ «شروع سریع» بروید. مانده‌ی اعتبار نیز در پنل `https://my.zarincall.ir` و با سرویس `User/GetPulse` دیده می‌شود.
+3. **قرار دادن کلید در SDK**: کلید را کپی و با <code dir="ltr">define('ZARINCALL_TOKEN', '...')</code> در `wp-config.php` (یا `config.php`) تعریف کنید، سپس به بخش ۳ «شروع سریع» بروید. مانده‌ی اعتبار نیز در پنل `https://my.zarincall.ir` و با سرویس `User/GetPulse` دیده می‌شود.
 
 > برای هر سایت یک کلید مجزا بسازید و پس از تحویل پروژه کلید را حذف کنید تا مالک سایت کلید خودش را بسازد.
 
@@ -34,62 +38,69 @@
 پیش‌نیاز: وردپرس ۶ به بالا و PHP 7.4 به بالا.
 
 1. در `https://my.zarincall.ir` ثبت‌نام کنید و کلید بسازید.
-2. فایل zip را از `https://github.com/zarincall/wordpress-sdk/releases` دانلود کنید و پوشه‌ی `zarincall/` داخل آن را در پوشه‌ی افزونه‌ی خود کپی کنید. اگر مخزن را clone می‌کنید، نام پوشه را به `zarincall` تغییر دهید.
-3. کلید را در `wp-config.php`، پیش از خط `require_once ABSPATH . 'wp-settings.php';`، تعریف کنید (یا `config.php` را ویرایش کنید).
+2. فایل zip را از `https://github.com/zarincall/wordpress-sdk/releases` دانلود کنید و پوشه‌ی <code dir="ltr">zarincall/</code> داخل آن را در پوشه‌ی افزونه‌ی خود کپی کنید. اگر مخزن را clone می‌کنید، نام پوشه را به `zarincall` تغییر دهید.
+3. کلید را در `wp-config.php`، پیش از خط <code dir="ltr">require_once ABSPATH . 'wp-settings.php';</code>، تعریف کنید (یا `config.php` را ویرایش کنید).
 4. نمونه کد شروع سریع را در فایل اصلی افزونه‌ی خود قرار دهید و اجرا کنید.
 
 سه ثابت تنظیمات کنار هم تعریف می‌شوند و فقط اولی ضروری است:
 
+</div>
+
 ```php
 define('ZARINCALL_TOKEN', 'YOUR_API_TOKEN'); // کلید شما
-define('ZARINCALL_TIMEOUT', 30);             // مهلت سراسری پاسخ به ثانیه
+define('ZARINCALL_TIMEOUT', 90);             // مقدار Timeout همه‌ی سرویس‌ها به ثانیه
 define('ZARINCALL_SSL_VERIFY', true);        // اعتبارسنجی SSL
 ```
+
+<div dir="rtl">
 
 ### نمونه کد شروع سریع
 
 شماره‌ی خودتان را جایگزین کنید:
 
+</div>
+
 ```php
 require_once plugin_dir_path(__FILE__) . 'zarincall/services/message-send-otp.php';
-
 add_action('admin_post_my_plugin_first_call', function () {
-    if (!current_user_can('manage_options')) {
-        wp_die('دسترسی غیرمجاز');
-    }
+    if (!current_user_can('manage_options')) { wp_die('دسترسی غیرمجاز'); }
     $result = zarincall_message_send_otp('482915', '09120000000');
-    if (!$result['success']) {
-        wp_die(esc_html($result['message']));
-    }
+    if (!$result['success']) { wp_die(esc_html($result['message'])); }
     echo 'تماس ثبت شد. شناسه‌ی پیام: ' . esc_html($result['data']['MsgID']);
 });
 ```
 
-پس از ورود به پیشخوان، نشانی `/wp-admin/admin-post.php?action=my_plugin_first_call` را در سایت خود باز کنید. این کد تماس واقعی برقرار می‌کند و فقط برای اولین آزمایش است؛ در فرم‌های نهایی nonce را نیز بررسی کنید (بخش ۱۰).
+<div dir="rtl">
+
+پس از ورود به پیشخوان، نشانی <code dir="ltr">/wp-admin/admin-post.php?action=my_plugin_first_call</code> را در سایت خود باز کنید. این کد تماس واقعی برقرار می‌کند و فقط برای اولین آزمایش است؛ در فرم‌های نهایی nonce را نیز بررسی کنید (بخش ۱۰).
 
 ### احراز هویت
 
 احراز هویت با استاندارد **Bearer Token** انجام می‌شود.
 
 - کلید را در پنل کاربری `https://my.zarincall.ir` از منوی **وب سرویس ← کلیدها** و به تعداد نامحدود می‌سازید.
-- فقط `ZARINCALL_TOKEN` را در `wp-config.php` (یا `config.php`) تعریف می‌کنید. SDK آن را به‌صورت خودکار در هدر `Authorization: Bearer {token}` همه‌ی درخواست‌ها قرار می‌دهد و هیچ تابع سرویسی پارامتر توکن ندارد.
+- فقط `ZARINCALL_TOKEN` را در `wp-config.php` (یا `config.php`) تعریف می‌کنید. SDK آن را به‌صورت خودکار در هدر <code dir="ltr">Authorization: Bearer {token}</code> همه‌ی درخواست‌ها قرار می‌دهد و هیچ تابع سرویسی پارامتر کلید ندارد.
 - کلید نامعتبر یا تنظیم‌نشده با `success = false` و `code = 403` برمی‌گردد (بخش ۹).
 - محدودیت IP برای هر کلید از همان پنل قابل تنظیم است.
-- توکن هرگز نباید به JavaScript یا پاسخ REST برسد.
+- کلید هرگز نباید به JavaScript یا پاسخ REST برسد.
 
-### مهلت پاسخ (timeout)
+### تنظیم Timeout
 
-ثابت `ZARINCALL_TIMEOUT` مهلت سراسری سرویس‌های سبک به ثانیه است و مانند توکن در `wp-config.php` قابل تعریف است. هر سرویس پیش‌فرض خودش را در امضای تابع دارد و سرویس‌های حجیم مهلت بیشتری دارند. در هر فراخوانی نیز می‌توانید مهلت را با آرگومان آخر تغییر دهید:
+ثابت `ZARINCALL_TIMEOUT` مقدار Timeout همه‌ی سرویس‌ها به ثانیه است، پیش‌فرض آن ۹۰ ثانیه است و مانند کلید در `wp-config.php` قابل تعریف است. در هر فراخوانی نیز می‌توانید آن را با آرگومان آخر تغییر دهید:
+
+</div>
 
 ```php
 $result = zarincall_message_send_otp('482915', '09120000000', 10); // ۱۰ ثانیه
 ```
 
-وقتی مهلت تمام شود، همان آرایه‌ی استاندارد با `success = false` و متن خطا در `message` برمی‌گردد و هیچ استثنا یا `wp_die` ای رخ نمی‌دهد.
+<div dir="rtl">
+
+پس از پایان Timeout، همان آرایه‌ی استاندارد با `success = false` و متن خطا در `message` برمی‌گردد و هیچ استثنا یا `wp_die` ای رخ نمی‌دهد.
 
 ### اعتبارسنجی SSL
 
-ثابت `ZARINCALL_SSL_VERIFY` به‌صورت پیش‌فرض `true` است و گواهی سرور `ws.zarincall.ir` را از طریق آرگومان `sslverify` تابع `wp_remote_post` بررسی می‌کند. این تنظیم سراسری است، برای همه‌ی توابع یکسان اعمال می‌شود و در هر فراخوانی قابل تغییر نیست.
+ثابت `ZARINCALL_SSL_VERIFY` به‌صورت پیش‌فرض `true` است و گواهی سرور `ws.zarincall.ir` را از طریق آرگومان `sslverify` توابع HTTP وردپرس بررسی می‌کند. این تنظیم سراسری است، برای همه‌ی توابع یکسان اعمال می‌شود و در هر فراخوانی قابل تغییر نیست.
 
 اگر هاست شما خطای گواهی می‌دهد، راه‌حل درست به‌روزرسانی گواهی‌های هاست است. فقط در صورت ناچاری و **فقط به‌صورت موقت** آن را `false` کنید.
 
@@ -110,6 +121,8 @@ $result = zarincall_message_send_otp('482915', '09120000000', 10); // ۱۰ ثا�
 
 الگوی استاندارد مدیریت خطا:
 
+</div>
+
 ```php
 $result = zarincall_user_get_pulse();
 if (!$result['success']) {
@@ -118,6 +131,8 @@ if (!$result['success']) {
 $pulse = $result['data'] !== null ? (int)$result['data']['Pulse'] : 0;
 echo 'مانده‌ی اعتبار: ' . esc_html(number_format_i18n($pulse));
 ```
+
+<div dir="rtl">
 
 در هر شرایطی، از جمله خطای شبکه، پاسخ غیر ۲۰۰ و پاسخ غیرقابل تبدیل، همین آرایه برمی‌گردد و هیچ استثنایی پرتاب نمی‌شود. اگر خطایی رخ داده باشد، متن آن در `message` است.
 
@@ -129,8 +144,11 @@ echo 'مانده‌ی اعتبار: ' . esc_html(number_format_i18n($pulse));
 | `Connection/Confirm` | تایید نشست | تایید توکن موقت با کد پیامک‌شده و دریافت شناسه‌ی نشست | [connection-confirm.php](services/connection-confirm.php) |
 | `Connection/IsValid` | بررسی اعتبار نشست | بررسی معتبر بودن یک نشست | [connection-is-valid.php](services/connection-is-valid.php) |
 | `Connection/Terminate` | پایان نشست | خاتمه دادن به یک نشست | [connection-terminate.php](services/connection-terminate.php) |
-| `Message/Send` | ارسال پیام صوتی | ارسال پیام صوتی به یک یا چند گیرنده | [message-send.php](services/message-send.php) |
-| `Message/SendIVC` | ارسال پیام صوتی تعاملی | تماس تعاملی با دریافت عدد از مخاطب و ارسال پیامک | [message-send-ivc.php](services/message-send-ivc.php) |
+| `Connection/Check` | بررسی اتصال | بررسی در دسترس بودن سرور زرین کال | [connection-check.php](services/connection-check.php) |
+| `Message/Send` (GET) | ارسال پیام صوتی | ارسال پیام صوتی با متد GET | [message-send.php](services/message-send.php) |
+| `Message/Send` (POST) | ارسال پیام صوتی | ارسال پیام صوتی به یک یا چند گیرنده | [message-send.php](services/message-send.php) |
+| `Message/SendIVC` (GET) | ارسال پیام صوتی تعاملی | تماس تعاملی با متد GET | [message-send-ivc.php](services/message-send-ivc.php) |
+| `Message/SendIVC` (POST) | ارسال پیام صوتی تعاملی | تماس تعاملی با دریافت عدد از مخاطب و ارسال پیامک | [message-send-ivc.php](services/message-send-ivc.php) |
 | `Message/SendSmart` | ارسال پیام صوتی هوشمند | تبدیل متن اختصاصی هر گیرنده به صوت و برقراری تماس | [message-send-smart.php](services/message-send-smart.php) |
 | `Message/SendOTP` | ارسال کد تایید تلفنی (OTP) | خواندن کد تایید برای گیرنده با تماس تلفنی | [message-send-otp.php](services/message-send-otp.php) |
 | `Message/SendOTP2` | ارسال کد تایید با پیش‌اعلان (OTP2) | پخش پیام صوتی دلخواه پیش از خواندن کد تایید | [message-send-otp2.php](services/message-send-otp2.php) |
@@ -161,6 +179,8 @@ echo 'مانده‌ی اعتبار: ' . esc_html(number_format_i18n($pulse));
 | `Mobile` | string | بله | شماره‌ی موبایل کاربر با صفر ابتدایی | `09120000000` |
 | `Description` | string | بله | شرح اتصال | `اتصال فروشگاه اینترنتی` |
 
+</div>
+
 ```php
 require_once plugin_dir_path(__FILE__) . 'zarincall/services/connection-new.php';
 
@@ -171,13 +191,19 @@ if (!$result['success']) {
 $token = $result['data']['Token'];
 ```
 
+<div dir="rtl">
+
 نمونه خروجی `data`:
+
+</div>
 
 ```json
 {
   "Token": "F4B8D260-3E9A-4C17-A6D5-71C0E82B9F34"
 }
 ```
+
+<div dir="rtl">
 
 نکته‌ها:
 
@@ -192,6 +218,8 @@ $token = $result['data']['Token'];
 | `Token` | string | بله | توکن موقت دریافت‌شده از `Connection/New` | `F4B8D260-3E9A-4C17-A6D5-71C0E82B9F34` |
 | `VerifyCode` | string | بله | کد پیامک‌شده به کاربر | `482915` |
 
+</div>
+
 ```php
 require_once plugin_dir_path(__FILE__) . 'zarincall/services/connection-confirm.php';
 
@@ -202,13 +230,19 @@ if (!$result['success']) {
 $session_id = $result['data']['ID'];
 ```
 
+<div dir="rtl">
+
 نمونه خروجی `data`:
+
+</div>
 
 ```json
 {
   "ID": "d2904fa8-6b3c-47e1-a5d8-0c7be91f3546"
 }
 ```
+
+<div dir="rtl">
 
 نکته‌ها:
 
@@ -222,6 +256,8 @@ $session_id = $result['data']['ID'];
 |---|---|---|---|---|
 | `ID` | string | بله | شناسه‌ی نشست | `d2904fa8-6b3c-47e1-a5d8-0c7be91f3546` |
 
+</div>
+
 ```php
 require_once plugin_dir_path(__FILE__) . 'zarincall/services/connection-is-valid.php';
 
@@ -231,6 +267,8 @@ if (!$result['success']) {
 }
 echo 'نشست معتبر است.';
 ```
+
+<div dir="rtl">
 
 خروجی `data` در این سرویس همیشه `null` است؛ `success` نتیجه را نشان می‌دهد.
 
@@ -243,6 +281,8 @@ echo 'نشست معتبر است.';
 | `UserID` | string | بله | شناسه‌ی کاربر | `5e8b1c70-42fa-4d39-9b06-f1a7d3c8e264` |
 | `ID` | string | بله | شناسه‌ی نشست | `d2904fa8-6b3c-47e1-a5d8-0c7be91f3546` |
 
+</div>
+
 ```php
 require_once plugin_dir_path(__FILE__) . 'zarincall/services/connection-terminate.php';
 
@@ -253,18 +293,86 @@ if (!$result['success']) {
 echo 'نشست پایان یافت.';
 ```
 
+<div dir="rtl">
+
 خروجی `data` در این سرویس همیشه `null` است؛ `success` نتیجه را نشان می‌دهد.
 
-### ارسال پیام صوتی — Message/Send
+### بررسی اتصال — Connection/Check
+
+بررسی در دسترس بودن سرور زرین کال.
+
+این سرویس پارامتر ورودی ندارد.
+
+</div>
+
+```php
+require_once plugin_dir_path(__FILE__) . 'zarincall/services/connection-check.php';
+
+$result = zarincall_connection_check();
+if (!$result['success']) {
+    wp_die(esc_html($result['message']));
+}
+echo 'سرور در دسترس است.';
+```
+
+<div dir="rtl">
+
+خروجی `data` یک متن است که با `ok` شروع می‌شود: `ok-639337525814345107`
+
+نکته‌ها:
+
+- این سرویس به کلید نیاز ندارد، پس درستی کلید را نشان نمی‌دهد.
+
+### ارسال پیام صوتی — Message/Send (GET)
+
+ارسال پیام صوتی با متد GET.
+
+| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+|---|---|---|---|---|
+| `voiceId` | string | بله | شناسه‌ی فایل صوتی | `A7C41E52-90D3-4B6F-8E15-3D2F60B9C874` |
+| `numbers` | string | بله | شماره‌ی گیرنده با صفر ابتدایی | `09120000000` |
+
+</div>
+
+```php
+require_once plugin_dir_path(__FILE__) . 'zarincall/services/message-send.php';
+
+$result = zarincall_message_send_get('A7C41E52-90D3-4B6F-8E15-3D2F60B9C874', '09120000000');
+if (!$result['success']) {
+    wp_die(esc_html($result['message']));
+}
+$msg_id = $result['data']['MsgID'];
+```
+
+<div dir="rtl">
+
+نمونه خروجی `data`:
+
+</div>
+
+```json
+{
+  "MsgID": "C35F08B6-1D7E-4A92-B4F0-68E9A2D5137C"
+}
+```
+
+<div dir="rtl">
+
+نکته‌ها:
+
+- در متد GET، کلید در آدرس ارسال می‌شود و ممکن است در لاگ سرور یا پروکسی بماند؛ نسخه‌ی POST پیشنهاد می‌شود.
+- این سرویس تماس واقعی برقرار می‌کند و از اعتبار حساب شما مصرف می‌شود. پیش از فراخوانی، ورودی را بررسی کنید.
+
+### ارسال پیام صوتی — Message/Send (POST)
 
 ارسال پیام صوتی به یک یا چند گیرنده.
 
 | نام | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
 | `VoiceId` | string | بله | شناسه‌ی فایل صوتی | `A7C41E52-90D3-4B6F-8E15-3D2F60B9C874` |
-| `Numbers` | array | بله | شماره‌ی گیرندگان با صفر ابتدایی | `["09120000000", "02100000000"]` |
+| `Numbers` | array | بله | شماره‌ی گیرندگان با صفر ابتدایی | <code dir="ltr">["09120000000", "02100000000"]</code> |
 
-مهلت پیش‌فرض این سرویس ۱۲۰ ثانیه است؛ دلیل: ارسال تکی و گروهی.
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'zarincall/services/message-send.php';
@@ -276,7 +384,11 @@ if (!$result['success']) {
 $msg_id = $result['data']['MsgID'];
 ```
 
+<div dir="rtl">
+
 نمونه خروجی `data`:
+
+</div>
 
 ```json
 {
@@ -284,24 +396,68 @@ $msg_id = $result['data']['MsgID'];
 }
 ```
 
+<div dir="rtl">
+
 نکته‌ها:
 
 - شماره‌ها رشته‌اند و با صفر ابتدایی نوشته می‌شوند: موبایل `09120000000` و تلفن ثابت `02100000000`.
 - شناسه‌ی فایل صوتی را از `Voice/UploadBase64` یا `Voice/TextToVoice` دریافت کنید.
 - این سرویس تماس واقعی برقرار می‌کند و از اعتبار حساب شما مصرف می‌شود. پیش از فراخوانی، ورودی را بررسی کنید.
 
-### ارسال پیام صوتی تعاملی — Message/SendIVC
+### ارسال پیام صوتی تعاملی — Message/SendIVC (GET)
+
+تماس تعاملی با متد GET.
+
+| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+|---|---|---|---|---|
+| `voiceId` | string | بله | شناسه‌ی فایل صوتی | `A7C41E52-90D3-4B6F-8E15-3D2F60B9C874` |
+| `numbers` | string | بله | شماره‌ی گیرنده با صفر ابتدایی | `09120000000` |
+| `digit` | integer | بله | عددی که مخاطب شماره‌گیری می‌کند | `5` |
+| `sms` | string | خیر | متن پیامک تعاملی | `درخواست شما ثبت شد.` |
+
+</div>
+
+```php
+require_once plugin_dir_path(__FILE__) . 'zarincall/services/message-send-ivc.php';
+
+$result = zarincall_message_send_ivc_get('A7C41E52-90D3-4B6F-8E15-3D2F60B9C874', '09120000000', 5, 'درخواست شما ثبت شد.');
+if (!$result['success']) {
+    wp_die(esc_html($result['message']));
+}
+$msg_id = $result['data']['MsgID'];
+```
+
+<div dir="rtl">
+
+نمونه خروجی `data`:
+
+</div>
+
+```json
+{
+  "MsgID": "C35F08B6-1D7E-4A92-B4F0-68E9A2D5137C"
+}
+```
+
+<div dir="rtl">
+
+نکته‌ها:
+
+- در متد GET، کلید در آدرس ارسال می‌شود و ممکن است در لاگ سرور یا پروکسی بماند؛ نسخه‌ی POST پیشنهاد می‌شود.
+- این سرویس تماس واقعی برقرار می‌کند و از اعتبار حساب شما مصرف می‌شود. پیش از فراخوانی، ورودی را بررسی کنید.
+
+### ارسال پیام صوتی تعاملی — Message/SendIVC (POST)
 
 تماس تعاملی با دریافت عدد از مخاطب و ارسال پیامک.
 
 | نام | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
 | `VoiceId` | string | بله | شناسه‌ی فایل صوتی | `A7C41E52-90D3-4B6F-8E15-3D2F60B9C874` |
-| `Numbers` | array | بله | شماره‌ی گیرندگان با صفر ابتدایی | `["09120000000", "02100000000"]` |
+| `Numbers` | array | بله | شماره‌ی گیرندگان با صفر ابتدایی | <code dir="ltr">["09120000000", "02100000000"]</code> |
 | `Digit` | integer | بله | عددی که مخاطب شماره‌گیری می‌کند | `5` |
 | `Sms` | string | بله | متن پیامک تعاملی | `درخواست شما ثبت شد.` |
 
-مهلت پیش‌فرض این سرویس ۱۲۰ ثانیه است؛ دلیل: ارسال تکی و گروهی.
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'zarincall/services/message-send-ivc.php';
@@ -313,13 +469,19 @@ if (!$result['success']) {
 $msg_id = $result['data']['MsgID'];
 ```
 
+<div dir="rtl">
+
 نمونه خروجی `data`:
+
+</div>
 
 ```json
 {
   "MsgID": "C35F08B6-1D7E-4A92-B4F0-68E9A2D5137C"
 }
 ```
+
+<div dir="rtl">
 
 نکته‌ها:
 
@@ -332,7 +494,7 @@ $msg_id = $result['data']['MsgID'];
 
 | نام | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `Data` | array | بله | فهرست پیام‌ها؛ فیلدهای هر عضو در جدول بعد آمده است | `[[...], [...]]` |
+| `Data` | array | بله | فهرست پیام‌ها؛ فیلدهای هر عضو در جدول بعد آمده است | <code dir="ltr">[[...], [...]]</code> |
 
 فیلدهای هر عضو `Data`:
 
@@ -345,7 +507,7 @@ $msg_id = $result['data']['MsgID'];
 | `Digit` | integer | بله | عددی که مخاطب شماره‌گیری می‌کند | `5` |
 | `Sms` | string | خیر | متن پیامک تعاملی | `درخواست شما ثبت شد.` |
 
-مهلت پیش‌فرض این سرویس ۱۲۰ ثانیه است؛ دلیل: تبدیل متن به صوت و ارسال گروهی.
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'zarincall/services/message-send-smart.php';
@@ -360,7 +522,11 @@ if (!$result['success']) {
 $msg_ids = $result['data']['MsgIDs'];
 ```
 
+<div dir="rtl">
+
 نمونه خروجی `data`:
+
+</div>
 
 ```json
 {
@@ -370,6 +536,8 @@ $msg_ids = $result['data']['MsgIDs'];
   ]
 }
 ```
+
+<div dir="rtl">
 
 نکته‌ها:
 
@@ -386,6 +554,8 @@ $msg_ids = $result['data']['MsgIDs'];
 | `Code` | string | بله | کد تاییدی که برای گیرنده خوانده می‌شود | `482915` |
 | `Number` | string | بله | شماره‌ی موبایل یا تلفن ثابت گیرنده با صفر ابتدایی | `09120000000` |
 
+</div>
+
 ```php
 require_once plugin_dir_path(__FILE__) . 'zarincall/services/message-send-otp.php';
 
@@ -396,13 +566,19 @@ if (!$result['success']) {
 $msg_id = $result['data']['MsgID'];
 ```
 
+<div dir="rtl">
+
 نمونه خروجی `data`:
+
+</div>
 
 ```json
 {
   "MsgID": "C35F08B6-1D7E-4A92-B4F0-68E9A2D5137C"
 }
 ```
+
+<div dir="rtl">
 
 نکته‌ها:
 
@@ -420,6 +596,8 @@ $msg_id = $result['data']['MsgID'];
 | `Code` | string | بله | کد تاییدی که برای گیرنده خوانده می‌شود | `482915` |
 | `Number` | string | بله | شماره‌ی موبایل یا تلفن ثابت گیرنده با صفر ابتدایی | `09120000000` |
 
+</div>
+
 ```php
 require_once plugin_dir_path(__FILE__) . 'zarincall/services/message-send-otp2.php';
 
@@ -430,13 +608,19 @@ if (!$result['success']) {
 $msg_id = $result['data']['MsgID'];
 ```
 
+<div dir="rtl">
+
 نمونه خروجی `data`:
+
+</div>
 
 ```json
 {
   "MsgID": "C35F08B6-1D7E-4A92-B4F0-68E9A2D5137C"
 }
 ```
+
+<div dir="rtl">
 
 نکته‌ها:
 
@@ -451,6 +635,8 @@ $msg_id = $result['data']['MsgID'];
 |---|---|---|---|---|
 | `MsgID` | string | بله | شناسه‌ی پیام | `C35F08B6-1D7E-4A92-B4F0-68E9A2D5137C` |
 
+</div>
+
 ```php
 require_once plugin_dir_path(__FILE__) . 'zarincall/services/message-delete.php';
 
@@ -460,6 +646,8 @@ if (!$result['success']) {
 }
 echo 'پیام حذف شد.';
 ```
+
+<div dir="rtl">
 
 خروجی `data` در این سرویس همیشه `null` است؛ `success` نتیجه را نشان می‌دهد.
 
@@ -475,6 +663,8 @@ echo 'پیام حذف شد.';
 |---|---|---|---|---|
 | `MsgID` | string | بله | شناسه‌ی پیام | `C35F08B6-1D7E-4A92-B4F0-68E9A2D5137C` |
 
+</div>
+
 ```php
 require_once plugin_dir_path(__FILE__) . 'zarincall/services/message-get.php';
 
@@ -486,7 +676,11 @@ $message = $result['data']['Data'];
 echo 'موفق: ' . (int)$message['RecSuccess'] . '، ناموفق: ' . (int)$message['RecFailed'];
 ```
 
+<div dir="rtl">
+
 نمونه خروجی `data`:
+
+</div>
 
 ```json
 {
@@ -509,6 +703,8 @@ echo 'موفق: ' . (int)$message['RecSuccess'] . '، ناموفق: ' . (int)$me
 }
 ```
 
+<div dir="rtl">
+
 نکته‌ها:
 
 - مقدار `SendStatus` یکی از اعداد `0`، `1`، `2`، `3`، `4`، `5`، `6` و `8` است.
@@ -520,6 +716,8 @@ echo 'موفق: ' . (int)$message['RecSuccess'] . '، ناموفق: ' . (int)$me
 
 این سرویس پارامتر ورودی ندارد.
 
+</div>
+
 ```php
 require_once plugin_dir_path(__FILE__) . 'zarincall/services/user-get-pulse.php';
 
@@ -530,13 +728,19 @@ if (!$result['success']) {
 $pulse = (int)$result['data']['Pulse'];
 ```
 
+<div dir="rtl">
+
 نمونه خروجی `data`:
+
+</div>
 
 ```json
 {
   "Pulse": 25000
 }
 ```
+
+<div dir="rtl">
 
 نکته‌ها:
 
@@ -552,6 +756,8 @@ $pulse = (int)$result['data']['Pulse'];
 | `PulseAmount` | integer | بله | مقدار پالس برای انتقال | `5000` |
 | `Description` | string | بله | شرح انتقال | `شارژ ماهانه` |
 
+</div>
+
 ```php
 require_once plugin_dir_path(__FILE__) . 'zarincall/services/user-transfer-pulse.php';
 
@@ -561,6 +767,8 @@ if (!$result['success']) {
 }
 echo 'اعتبار منتقل شد.';
 ```
+
+<div dir="rtl">
 
 خروجی `data` در این سرویس همیشه `null` است؛ `success` نتیجه را نشان می‌دهد.
 
@@ -582,6 +790,8 @@ echo 'اعتبار منتقل شد.';
 | `Company` | string | خیر | نام شرکت یا کسب‌وکار | `نام کسب‌وکار` |
 | `Email` | string | خیر | نشانی ایمیل | `info@zarincall.ir` |
 
+</div>
+
 ```php
 require_once plugin_dir_path(__FILE__) . 'zarincall/services/user-sign-up.php';
 
@@ -594,13 +804,19 @@ if (!$result['success']) {
 $user_id = $result['data']['ID'];
 ```
 
+<div dir="rtl">
+
 نمونه خروجی `data`:
+
+</div>
 
 ```json
 {
   "ID": "5e8b1c70-42fa-4d39-9b06-f1a7d3c8e264"
 }
 ```
+
+<div dir="rtl">
 
 نکته‌ها:
 
@@ -613,9 +829,9 @@ $user_id = $result['data']['ID'];
 | نام | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
 | `FileName` | string | بله | نام فایل همراه با پسوند | `welcome.wav` |
-| `FileByteBase64` | string | بله | محتوای فایل به‌صورت Base64 | `UklGRiQAAABXQVZF...` |
+| `FileByteBase64` | string | بله | محتوای فایل به‌صورت Base64 | <code dir="ltr">UklGRiQAAABXQVZF...</code> |
 
-مهلت پیش‌فرض این سرویس ۱۲۰ ثانیه است؛ دلیل: ارسال فایل حجیم.
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'zarincall/services/voice-upload-base64.php';
@@ -628,7 +844,11 @@ if (!$result['success']) {
 $voice_id = $result['data']['VoiceID'];
 ```
 
+<div dir="rtl">
+
 نمونه خروجی `data`:
+
+</div>
 
 ```json
 {
@@ -636,9 +856,11 @@ $voice_id = $result['data']['VoiceID'];
 }
 ```
 
+<div dir="rtl">
+
 نکته‌ها:
 
-- محتوای Base64 را با `base64_encode(file_get_contents($path))` از فایل روی سرور بسازید.
+- محتوای Base64 را با <code dir="ltr">base64_encode(file_get_contents($path))</code> از فایل روی سرور بسازید.
 
 ### دریافت مشخصات فایل صوتی — Voice/Get
 
@@ -647,6 +869,8 @@ $voice_id = $result['data']['VoiceID'];
 | نام | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
 | `VoiceID` | string | بله | شناسه‌ی فایل صوتی | `A7C41E52-90D3-4B6F-8E15-3D2F60B9C874` |
+
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'zarincall/services/voice-get.php';
@@ -659,7 +883,11 @@ $voice = $result['data']['Data'];
 echo esc_html($voice['Title']) . ' - ' . (int)$voice['Duration'] . ' ثانیه';
 ```
 
+<div dir="rtl">
+
 نمونه خروجی `data`:
+
+</div>
 
 ```json
 {
@@ -677,6 +905,8 @@ echo esc_html($voice['Title']) . ' - ' . (int)$voice['Duration'] . ' ثانیه'
 }
 ```
 
+<div dir="rtl">
+
 نکته‌ها:
 
 - فیلد `Duration` به ثانیه و `DataSize` به بایت است. مقدار `VoiceStatus` یکی از اعداد `0`، `2` و `3` است.
@@ -689,6 +919,8 @@ echo esc_html($voice['Title']) . ' - ' . (int)$voice['Duration'] . ' ثانیه'
 |---|---|---|---|---|
 | `VoiceID` | string | بله | شناسه‌ی فایل صوتی | `A7C41E52-90D3-4B6F-8E15-3D2F60B9C874` |
 
+</div>
+
 ```php
 require_once plugin_dir_path(__FILE__) . 'zarincall/services/voice-delete.php';
 
@@ -698,6 +930,8 @@ if (!$result['success']) {
 }
 echo 'فایل صوتی حذف شد.';
 ```
+
+<div dir="rtl">
 
 خروجی `data` در این سرویس همیشه `null` است؛ `success` نتیجه را نشان می‌دهد.
 
@@ -718,6 +952,8 @@ echo 'فایل صوتی حذف شد.';
 | `PageSize` | integer | خیر | تعداد در هر صفحه؛ پیش‌فرض `100` | `100` |
 | `Search` | string | خیر | کلیدواژه‌ی جستجو | `خوش‌آمد` |
 
+</div>
+
 ```php
 require_once plugin_dir_path(__FILE__) . 'zarincall/services/voice-list.php';
 
@@ -730,7 +966,11 @@ foreach ($result['data']['DataList'] ?? [] as $voice) {
 }
 ```
 
+<div dir="rtl">
+
 نمونه خروجی `data`:
+
+</div>
 
 ```json
 {
@@ -750,6 +990,8 @@ foreach ($result['data']['DataList'] ?? [] as $voice) {
 }
 ```
 
+<div dir="rtl">
+
 نکته‌ها:
 
 - همه‌ی پارامترها اختیاری‌اند؛ بدون آرگومان، صفحه‌ی اول با ۱۰۰ فایل برمی‌گردد.
@@ -762,7 +1004,7 @@ foreach ($result['data']['DataList'] ?? [] as $voice) {
 |---|---|---|---|---|
 | `VoiceId` | string | بله | شناسه‌ی فایل صوتی | `A7C41E52-90D3-4B6F-8E15-3D2F60B9C874` |
 
-مهلت پیش‌فرض این سرویس ۱۲۰ ثانیه است؛ دلیل: دریافت فایل حجیم.
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'zarincall/services/voice-download.php';
@@ -775,7 +1017,11 @@ $file  = $result['data'];
 $saved = wp_upload_bits($file['FileName'], null, base64_decode($file['FileByteBase64']));
 ```
 
+<div dir="rtl">
+
 نمونه خروجی `data`:
+
+</div>
 
 ```json
 {
@@ -783,6 +1029,8 @@ $saved = wp_upload_bits($file['FileName'], null, base64_decode($file['FileByteBa
   "FileByteBase64": "UklGRiQAAABXQVZF..."
 }
 ```
+
+<div dir="rtl">
 
 نکته‌ها:
 
@@ -800,7 +1048,7 @@ $saved = wp_upload_bits($file['FileName'], null, base64_decode($file['FileByteBa
 | `SaveDays` | integer | بله | مدت نگه‌داری فایل به روز؛ `0` یعنی فقط تبدیل | `7` |
 | `SpeechType` | integer | بله | موتور تبدیل: هوش مصنوعی `1`، نسل قبل `2` | `1` |
 
-مهلت پیش‌فرض این سرویس ۱۲۰ ثانیه است؛ دلیل: پردازش زمان‌بر متن و دریافت فایل حجیم.
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'zarincall/services/voice-text-to-voice.php';
@@ -812,7 +1060,11 @@ if (!$result['success']) {
 $voice_id = $result['data']['VoiceID'];
 ```
 
+<div dir="rtl">
+
 نمونه خروجی `data`:
+
+</div>
 
 ```json
 {
@@ -820,6 +1072,8 @@ $voice_id = $result['data']['VoiceID'];
   "VoiceBase64": null
 }
 ```
+
+<div dir="rtl">
 
 نکته‌ها:
 
@@ -833,6 +1087,8 @@ $voice_id = $result['data']['VoiceID'];
 ### سناریوی ۱: ورود با کد تایید تلفنی
 
 کد با `random_int` در سرور ساخته و با `set_transient` به مدت ۲ دقیقه نگه‌داری می‌شود. ارسال مجدد به همان شماره تا ۲ دقیقه ممکن نیست و هر کد فقط یک بار بررسی می‌شود.
+
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'zarincall/services/message-send-otp.php';
@@ -861,11 +1117,15 @@ add_action('wp_ajax_nopriv_my_plugin_verify_otp', function () {
 });
 ```
 
+<div dir="rtl">
+
 > **هشدار:** کد تایید را هرگز در پاسخ AJAX یا REST و در لاگ برنگردانید.
 
 ### سناریوی ۲: پیام صوتی از روی متن
 
 متن به فایل صوتی تبدیل، پیام ارسال و `MsgID` نگه‌داری می‌شود. وضعیت پیام در یک درخواست جداگانه دریافت می‌شود.
+
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'zarincall/services/voice-text-to-voice.php';
@@ -894,9 +1154,13 @@ add_action('admin_post_my_plugin_voice_status', function () {
 });
 ```
 
+<div dir="rtl">
+
 ### سناریوی ۳: بررسی مانده‌ی اعتبار پیش از ارسال گروهی
 
 حداقل اعتبار را متناسب با برنامه‌ی خود تعیین کنید. شماره‌ها در فرم، هر کدام در یک خط وارد می‌شوند.
+
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'zarincall/services/user-get-pulse.php';
@@ -922,19 +1186,38 @@ add_action('admin_post_my_plugin_send_group', function () {
 });
 ```
 
+<div dir="rtl">
+
 ## ۸. بررسی اتصال و کلید
 
 این دو گام هیچ تماسی برقرار نمی‌کنند.
 
-**گام ۱ — مسیر شبکه.** دستور زیر را روی سرور سایت اجرا کنید:
+**گام ۱ — مسیر شبکه.** این سرویس به کلید نیاز ندارد، پس درستی کلید را نشان نمی‌دهد:
+
+</div>
+
+```php
+require_once plugin_dir_path(__FILE__) . 'zarincall/services/connection-check.php';
+
+$result = zarincall_connection_check();
+echo esc_html($result['success'] ? 'سرور در دسترس است.' : $result['message']);
+```
+
+<div dir="rtl">
+
+همین بررسی بدون SDK، روی سرور سایت؛ پاسخ متنی که با `ok` شروع می‌شود یعنی سرور در دسترس است:
+
+</div>
 
 ```bash
 curl https://ws.zarincall.ir/apiv2/Connection/Check
 ```
 
-پاسخ متنی که با `ok` شروع می‌شود یعنی سرور در دسترس است. این سرویس به کلید نیاز ندارد، پس درستی کلید را نشان نمی‌دهد. پاسخ آن JSON نیست و از هسته‌ی SDK فراخوانی نمی‌شود.
+<div dir="rtl">
 
 **گام ۲ — درستی کلید.** این کد را برای دکمه‌ی «بررسی اتصال» در صفحه‌ی تنظیمات افزونه‌ی خود به کار ببرید:
+
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'zarincall/services/user-get-pulse.php';
@@ -952,7 +1235,9 @@ add_action('admin_init', function () {
 });
 ```
 
-پیام با `settings_errors('my_plugin')` در همان صفحه نمایش داده می‌شود. موفق بودن یعنی کلید معتبر است و مانده‌ی اعتبار در `Pulse` برمی‌گردد. کد `403` یعنی کلید نامعتبر است یا IP سرور مجاز نیست.
+<div dir="rtl">
+
+پیام با <code dir="ltr">settings_errors('my_plugin')</code> در همان صفحه نمایش داده می‌شود. موفق بودن یعنی کلید معتبر است و مانده‌ی اعتبار در `Pulse` برمی‌گردد. کد `403` یعنی کلید نامعتبر است یا IP سرور مجاز نیست.
 
 ## ۹. مدیریت خطا
 
@@ -976,12 +1261,12 @@ add_action('admin_init', function () {
 
 ## ۱۰. نکات امنیتی و عملیاتی وردپرس
 
-- توکن را فقط در `wp-config.php` نگه دارید و هرگز در `wp_options` عمومی، فایل قالب یا مخزن گیت قرار ندهید.
-- توابع SDK را فقط سمت سرور اجرا کنید؛ توکن هرگز نباید به JavaScript یا پاسخ REST برسد.
+- کلید را فقط در `wp-config.php` نگه دارید و هرگز در `wp_options` عمومی، فایل قالب یا مخزن گیت قرار ندهید.
+- توابع SDK را فقط سمت سرور اجرا کنید؛ کلید هرگز نباید به JavaScript یا پاسخ REST برسد.
 - هر endpoint یا `admin-ajax` که SDK را صدا می‌زند باید `nonce` و `current_user_can` را بررسی کند. در فرم ورود که کاربر هنوز وارد نشده است، `nonce` و محدودیت زمانی ارسال را به کار ببرید.
 - پس از تحویل پروژه کلید را حذف کنید تا مالک سایت کلید خودش را بسازد؛ مسئولیت تماس‌ها با مالک کلید است.
 - روی فرم‌ها قفل ضد ارسال دوباره بگذارید.
-- ورودی کاربر را پیش از ارسال با توابع `sanitize_*` وردپرس پاک‌سازی و قالب آن را بررسی کنید.
+- ورودی کاربر را پیش از ارسال با توابع <code dir="ltr">sanitize_*</code> وردپرس پاک‌سازی و قالب آن را بررسی کنید.
 - همه‌ی توابع داخل `function_exists` تعریف شده‌اند تا با افزونه‌های دیگری که همین SDK را دارند تداخل نکنند. در این حالت ثابت‌های تنظیمات نیز میان آن افزونه‌ها مشترک است؛ به همین دلیل تعریف کلید در `wp-config.php` توصیه می‌شود.
 
 ## ۱۱. پشتیبانی و منابع
@@ -992,9 +1277,11 @@ add_action('admin_init', function () {
 - محیط تست: `https://ws.zarincall.ir/test`
 - مستند OpenAPI: `https://ws.zarincall.ir/json`
 - مستندات Postman: `https://documenter.getpostman.com/view/15680541/TzRPjUYw`
-- مخزن: `https://github.com/zarincall`
-- تعرفه‌ها: `https://www.zarincall.ir/pricing/`
+- مخزن: `https://github.com/zarincall/wordpress-sdk`
+- تعرفه‌ها: <code dir="ltr">https://www.zarincall.ir/pricing/</code>
 - تلفن: `90009955`
 - ایمیل: `info@zarincall.ir`
 - نشانی: تهران، خیابان مطهری، پلاک ۲۸
 - شبکه‌های اجتماعی: تلگرام `https://t.me/zarincall`، بله `https://ble.ir/zarincall`، روبیکا `https://rubika.ir/zarincall`، اینستاگرام `https://instagram.com/zarincall`، لینکدین `https://linkedin.com/company/zarincall`
+
+</div>

@@ -4,7 +4,7 @@
  * انتقال اعتبار به کاربر
  *
  * @package  ZARINCALL
- * @version  1.0.2
+ * @version  1.1.0
  * @link     https://www.zarincall.ir
  */
 
@@ -19,7 +19,7 @@ if (!function_exists('zarincall_user_transfer_pulse')) {
      * @param string $user_id      شناسه‌ی کاربر گیرنده‌ی اعتبار
      * @param int    $pulse_amount مقدار پالس برای انتقال
      * @param string $description  شرح انتقال
-     * @param int    $timeout      مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۳۰ ثانیه (سرویس سبک، از تنظیم سراسری)
+     * @param int    $timeout      مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
      * @return array این سرویس فیلد نتیجه ندارد؛ موفق بودن آن در $result['success'] است
      */
     function zarincall_user_transfer_pulse($user_id, $pulse_amount, $description, $timeout = ZARINCALL_TIMEOUT)

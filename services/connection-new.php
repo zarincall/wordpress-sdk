@@ -4,7 +4,7 @@
  * ایجاد نشست
  *
  * @package  ZARINCALL
- * @version  1.0.2
+ * @version  1.1.0
  * @link     https://www.zarincall.ir
  */
 
@@ -20,7 +20,7 @@ if (!function_exists('zarincall_connection_new')) {
      * @param string $user_id     شناسه‌ی کاربر
      * @param string $mobile      شماره‌ی موبایل کاربر با صفر ابتدایی
      * @param string $description شرح اتصال
-     * @param int    $timeout     مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۳۰ ثانیه (سرویس سبک، از تنظیم سراسری)
+     * @param int    $timeout     مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
      * @return array توکن موقت در $result['data']['Token']
      */
     function zarincall_connection_new($business_id, $user_id, $mobile, $description, $timeout = ZARINCALL_TIMEOUT)
