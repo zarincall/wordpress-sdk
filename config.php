@@ -5,7 +5,7 @@
  * (یا این ثابت‌ها را در wp-config.php تعریف کنید تا با به‌روزرسانی SDK از بین نروند)
  *
  * @package  ZARINCALL
- * @version  1.0.1
+ * @version  1.0.2
  * @link     https://www.zarincall.ir
  */
 

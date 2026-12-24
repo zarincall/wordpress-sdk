@@ -4,7 +4,7 @@
  * هسته — تنها فایلی که درخواست HTTP ارسال می‌کند
  *
  * @package  ZARINCALL
- * @version  1.0.1
+ * @version  1.0.2
  * @link     https://www.zarincall.ir
  */
 

@@ -4,7 +4,7 @@
  * ارسال کد تایید با پیش‌اعلان (OTP2)
  *
  * @package  ZARINCALL
- * @version  1.0.1
+ * @version  1.0.2
  * @link     https://www.zarincall.ir
  */
 
