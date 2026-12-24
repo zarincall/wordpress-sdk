@@ -4,7 +4,7 @@
  * ارسال کد تایید تلفنی (OTP)
  *
  * @package  ZARINCALL
- * @version  1.0.0
+ * @version  1.0.1
  * @link     https://www.zarincall.ir
  */
 

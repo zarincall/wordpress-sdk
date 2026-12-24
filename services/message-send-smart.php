@@ -4,7 +4,7 @@
  * ارسال پیام صوتی هوشمند
  *
  * @package  ZARINCALL
- * @version  1.0.0
+ * @version  1.0.1
  * @link     https://www.zarincall.ir
  */
 
@@ -16,7 +16,7 @@ if (!function_exists('zarincall_message_send_smart')) {
     /**
      * تبدیل متن اختصاصی هر گیرنده به صوت و برقراری تماس
      *
-     * @param array $data    فهرست پیام‌ها؛ هر عضو آرایه‌ای با کلیدهای Text، Number، Gender و SpeechType (اجباری) و Digit و Sms (اختیاری)
+     * @param array $data    فهرست پیام‌ها؛ هر عضو آرایه‌ای با کلیدهای Text، Number، Gender، SpeechType و Digit (اجباری) و Sms (اختیاری)
      * @param int   $timeout مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۱۲۰ ثانیه (تبدیل متن به صوت و ارسال گروهی)
      * @return array شناسه‌ی پیام‌ها در $result['data']['MsgIDs']
      */
