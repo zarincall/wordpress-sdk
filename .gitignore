@@ -1,0 +1,22 @@
+# فایل‌هایی که ممکن است کلید در آن‌ها باشد
+# config.php بخشی از SDK است و نادیده گرفته نمی‌شود؛ کلید واقعی را فقط در wp-config.php بنویسید
+wp-config.php
+.env
+.env.*
+*.local.php
+
+# خروجی build
+/dist/
+/build/
+*.zip
+
+# لاگ و فایل‌های موقت
+*.log
+*.tmp
+*.bak
+
+# ویرایشگر و سیستم‌عامل
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

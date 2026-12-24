@@ -1,0 +1,31 @@
+<?php
+/**
+ * ZarinCall WordPress SDK
+ * ارسال کد تایید تلفنی (OTP)
+ *
+ * @package  ZARINCALL
+ * @version  1.0.0
+ * @link     https://www.zarincall.ir
+ */
+
+defined('ABSPATH') || exit;
+
+require_once __DIR__ . '/../core.php';
+
+if (!function_exists('zarincall_message_send_otp')) {
+    /**
+     * خواندن کد تایید برای گیرنده با تماس تلفنی
+     *
+     * @param string $code    کد تاییدی که برای گیرنده خوانده می‌شود
+     * @param string $number  شماره‌ی موبایل یا تلفن ثابت گیرنده با صفر ابتدایی
+     * @param int    $timeout مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۳۰ ثانیه (سرویس سبک، از تنظیم سراسری)
+     * @return array شناسه‌ی پیام در $result['data']['MsgID']
+     */
+    function zarincall_message_send_otp($code, $number, $timeout = ZARINCALL_TIMEOUT)
+    {
+        return zarincall_request('https://ws.zarincall.ir/apiv2/Message/SendOTP', [
+            'Code'   => (string)$code,
+            'Number' => (string)$number,
+        ], $timeout);
+    }
+}
