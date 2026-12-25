@@ -4,7 +4,7 @@
  * ارسال کد تایید تلفنی (OTP)
  *
  * @package  ZARINCALL
- * @version  1.1.0
+ * @version  2.0.0
  * @link     https://www.zarincall.ir
  */
 
@@ -12,18 +12,18 @@ defined('ABSPATH') || exit;
 
 require_once __DIR__ . '/../core.php';
 
-if (!function_exists('zarincall_message_send_otp')) {
+if (!function_exists('zarincall_v2_message_send_otp')) {
     /**
      * خواندن کد تایید برای گیرنده با تماس تلفنی
      *
      * @param string $code    کد تاییدی که برای گیرنده خوانده می‌شود
      * @param string $number  شماره‌ی موبایل یا تلفن ثابت گیرنده با صفر ابتدایی
      * @param int    $timeout مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
-     * @return array شناسه‌ی پیام در $result['data']['MsgID']
+     * @return array شناسه‌ی پیام در $result['MsgID']
      */
-    function zarincall_message_send_otp($code, $number, $timeout = ZARINCALL_TIMEOUT)
+    function zarincall_v2_message_send_otp($code, $number, $timeout = ZARINCALL_TIMEOUT)
     {
-        return zarincall_request('https://ws.zarincall.ir/apiv2/Message/SendOTP', [
+        return zarincall_v2_request('https://ws.zarincall.ir/apiv2/Message/SendOTP', [
             'Code'   => (string)$code,
             'Number' => (string)$number,
         ], $timeout);

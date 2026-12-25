@@ -2,7 +2,7 @@
 
 # زرین کال – SDK رسمی وردپرس
 
-نسخه‌ی `1.1.0`
+نسخه‌ی `2.0.0`
 
 ## ۱. معرفی زرین کال
 
@@ -64,9 +64,9 @@ define('ZARINCALL_SSL_VERIFY', true);        // اعتبارسنجی SSL
 require_once plugin_dir_path(__FILE__) . 'zarincall/services/message-send-otp.php';
 add_action('admin_post_my_plugin_first_call', function () {
     if (!current_user_can('manage_options')) { wp_die('دسترسی غیرمجاز'); }
-    $result = zarincall_message_send_otp('482915', '09120000000');
-    if (!$result['success']) { wp_die(esc_html($result['message'])); }
-    echo 'تماس ثبت شد. شناسه‌ی پیام: ' . esc_html($result['data']['MsgID']);
+    $result = zarincall_v2_message_send_otp('482915', '09120000000');
+    if (!$result['R_Success']) { wp_die(esc_html($result['R_Message'] ?? $result['R_Error'] ?? '')); }
+    echo 'تماس ثبت شد. شناسه‌ی پیام: ' . esc_html($result['MsgID']);
 });
 ```
 
@@ -80,7 +80,7 @@ add_action('admin_post_my_plugin_first_call', function () {
 
 - کلید را در پنل کاربری `https://my.zarincall.ir` از منوی **وب سرویس ← کلیدها** و به تعداد نامحدود می‌سازید.
 - فقط `ZARINCALL_TOKEN` را در `wp-config.php` (یا `config.php`) تعریف می‌کنید. SDK آن را به‌صورت خودکار در هدر <code dir="ltr">Authorization: Bearer {token}</code> همه‌ی درخواست‌ها قرار می‌دهد و هیچ تابع سرویسی پارامتر کلید ندارد.
-- کلید نامعتبر یا تنظیم‌نشده با `success = false` و `code = 403` برمی‌گردد (بخش ۹).
+- کلید نامعتبر یا تنظیم‌نشده با `R_Success = false` و `R_Code = 403` برمی‌گردد (بخش ۹).
 - محدودیت IP برای هر کلید از همان پنل قابل تنظیم است.
 - کلید هرگز نباید به JavaScript یا پاسخ REST برسد.
 
@@ -91,12 +91,12 @@ add_action('admin_post_my_plugin_first_call', function () {
 </div>
 
 ```php
-$result = zarincall_message_send_otp('482915', '09120000000', 10); // ۱۰ ثانیه
+$result = zarincall_v2_message_send_otp('482915', '09120000000', 10); // ۱۰ ثانیه
 ```
 
 <div dir="rtl">
 
-پس از پایان Timeout، همان آرایه‌ی استاندارد با `success = false` و متن خطا در `message` برمی‌گردد و هیچ استثنا یا `wp_die` ای رخ نمی‌دهد.
+پس از پایان Timeout، همان ساختار با `R_Success = false` و متن خطا در `R_Message` برمی‌گردد و هیچ استثنا یا `wp_die` ای رخ نمی‌دهد.
 
 ### اعتبارسنجی SSL
 
@@ -108,33 +108,35 @@ $result = zarincall_message_send_otp('482915', '09120000000', 10); // ۱۰ ثا�
 
 ## ۴. قرارداد خروجی
 
-همه‌ی توابع همیشه یک آرایه با همین چهار کلید برمی‌گردانند:
+خروجی هر تابع همان پاسخ وب‌سرویس زرین کال است، با همان ساختار و همان نام فیلدها در OpenAPI. چهار فیلد وضعیت در همه‌ی سرویس‌ها وجود دارد:
 
 | کلید | نوع | توضیح |
 |---|---|---|
-| `success` | bool | فقط وقتی `true` است که سرویس درخواست را با موفقیت انجام داده باشد |
-| `code` | int | کد نتیجه‌ی سرویس |
-| `message` | string یا null | پیام سرویس؛ در حالت خطا هرگز خالی نیست |
-| `data` | array یا null | فیلدهای نتیجه‌ی سرویس؛ در حالت خطا `null` است |
+| `R_Success` | bool | فقط در صورت موفق بودن درخواست `true` است |
+| `R_Code` | int | کد نتیجه‌ی سرویس |
+| `R_Error` | string یا null | عنوان خطای سرویس |
+| `R_Message` | string یا null | پیام سرویس یا دلیل خطا |
 
-> **همیشه اول `success` را بررسی کنید، سپس در صورت `null` نبودن `data`، مقدار آن را بخوانید.**
+فیلدهای نتیجه‌ی هر سرویس، مثل `MsgID` یا `Pulse`، کنار همین چهار فیلد می‌آیند.
+
+> **همیشه اول `R_Success` را بررسی کنید، سپس فیلدهای نتیجه را بخوانید.**
 
 الگوی استاندارد مدیریت خطا:
 
 </div>
 
 ```php
-$result = zarincall_user_get_pulse();
-if (!$result['success']) {
-    wp_die(esc_html($result['message']));
+$result = zarincall_v2_user_get_pulse();
+if (!$result['R_Success']) {
+    wp_die(esc_html($result['R_Message'] ?? $result['R_Error'] ?? ''));
 }
-$pulse = $result['data'] !== null ? (int)$result['data']['Pulse'] : 0;
+$pulse = (int)$result['Pulse'];
 echo 'مانده‌ی اعتبار: ' . esc_html(number_format_i18n($pulse));
 ```
 
 <div dir="rtl">
 
-در هر شرایطی، از جمله خطای شبکه، پاسخ غیر ۲۰۰ و پاسخ غیرقابل تبدیل، همین آرایه برمی‌گردد و هیچ استثنایی پرتاب نمی‌شود. اگر خطایی رخ داده باشد، متن آن در `message` است.
+هیچ تابعی استثنا پرتاب نمی‌کند. اگر پاسخی از سرور نرسد یا قابل خواندن نباشد، همین چهار فیلد با `R_Success = false`، `R_Code = 0` و متن خطا در `R_Message` برمی‌گردند.
 
 ## ۵. فهرست کامل وب‌سرویس‌ها
 
@@ -184,21 +186,25 @@ echo 'مانده‌ی اعتبار: ' . esc_html(number_format_i18n($pulse));
 ```php
 require_once plugin_dir_path(__FILE__) . 'zarincall/services/connection-new.php';
 
-$result = zarincall_connection_new('8f16d3a9-7c25-4e80-b9f4-2ad05c6e7b13', '5e8b1c70-42fa-4d39-9b06-f1a7d3c8e264', '09120000000', 'اتصال فروشگاه اینترنتی');
-if (!$result['success']) {
-    wp_die(esc_html($result['message']));
+$result = zarincall_v2_connection_new('8f16d3a9-7c25-4e80-b9f4-2ad05c6e7b13', '5e8b1c70-42fa-4d39-9b06-f1a7d3c8e264', '09120000000', 'اتصال فروشگاه اینترنتی');
+if (!$result['R_Success']) {
+    wp_die(esc_html($result['R_Message'] ?? $result['R_Error'] ?? ''));
 }
-$token = $result['data']['Token'];
+$token = $result['Token'];
 ```
 
 <div dir="rtl">
 
-نمونه خروجی `data`:
+نمونه‌ی خروجی:
 
 </div>
 
 ```json
 {
+  "R_Success": true,
+  "R_Code": 200,
+  "R_Error": null,
+  "R_Message": null,
   "Token": "F4B8D260-3E9A-4C17-A6D5-71C0E82B9F34"
 }
 ```
@@ -223,21 +229,25 @@ $token = $result['data']['Token'];
 ```php
 require_once plugin_dir_path(__FILE__) . 'zarincall/services/connection-confirm.php';
 
-$result = zarincall_connection_confirm('F4B8D260-3E9A-4C17-A6D5-71C0E82B9F34', '482915');
-if (!$result['success']) {
-    wp_die(esc_html($result['message']));
+$result = zarincall_v2_connection_confirm('F4B8D260-3E9A-4C17-A6D5-71C0E82B9F34', '482915');
+if (!$result['R_Success']) {
+    wp_die(esc_html($result['R_Message'] ?? $result['R_Error'] ?? ''));
 }
-$session_id = $result['data']['ID'];
+$session_id = $result['ID'];
 ```
 
 <div dir="rtl">
 
-نمونه خروجی `data`:
+نمونه‌ی خروجی:
 
 </div>
 
 ```json
 {
+  "R_Success": true,
+  "R_Code": 200,
+  "R_Error": null,
+  "R_Message": null,
   "ID": "d2904fa8-6b3c-47e1-a5d8-0c7be91f3546"
 }
 ```
@@ -261,16 +271,31 @@ $session_id = $result['data']['ID'];
 ```php
 require_once plugin_dir_path(__FILE__) . 'zarincall/services/connection-is-valid.php';
 
-$result = zarincall_connection_is_valid('d2904fa8-6b3c-47e1-a5d8-0c7be91f3546');
-if (!$result['success']) {
-    wp_die(esc_html($result['message']));
+$result = zarincall_v2_connection_is_valid('d2904fa8-6b3c-47e1-a5d8-0c7be91f3546');
+if (!$result['R_Success']) {
+    wp_die(esc_html($result['R_Message'] ?? $result['R_Error'] ?? ''));
 }
 echo 'نشست معتبر است.';
 ```
 
 <div dir="rtl">
 
-خروجی `data` در این سرویس همیشه `null` است؛ `success` نتیجه را نشان می‌دهد.
+نمونه‌ی خروجی:
+
+</div>
+
+```json
+{
+  "R_Success": true,
+  "R_Code": 200,
+  "R_Error": null,
+  "R_Message": null
+}
+```
+
+<div dir="rtl">
+
+این سرویس فیلد نتیجه ندارد؛ نتیجه را از `R_Success` بخوانید.
 
 ### پایان نشست — Connection/Terminate
 
@@ -286,16 +311,31 @@ echo 'نشست معتبر است.';
 ```php
 require_once plugin_dir_path(__FILE__) . 'zarincall/services/connection-terminate.php';
 
-$result = zarincall_connection_terminate('5e8b1c70-42fa-4d39-9b06-f1a7d3c8e264', 'd2904fa8-6b3c-47e1-a5d8-0c7be91f3546');
-if (!$result['success']) {
-    wp_die(esc_html($result['message']));
+$result = zarincall_v2_connection_terminate('5e8b1c70-42fa-4d39-9b06-f1a7d3c8e264', 'd2904fa8-6b3c-47e1-a5d8-0c7be91f3546');
+if (!$result['R_Success']) {
+    wp_die(esc_html($result['R_Message'] ?? $result['R_Error'] ?? ''));
 }
 echo 'نشست پایان یافت.';
 ```
 
 <div dir="rtl">
 
-خروجی `data` در این سرویس همیشه `null` است؛ `success` نتیجه را نشان می‌دهد.
+نمونه‌ی خروجی:
+
+</div>
+
+```json
+{
+  "R_Success": true,
+  "R_Code": 200,
+  "R_Error": null,
+  "R_Message": null
+}
+```
+
+<div dir="rtl">
+
+این سرویس فیلد نتیجه ندارد؛ نتیجه را از `R_Success` بخوانید.
 
 ### بررسی اتصال — Connection/Check
 
@@ -308,16 +348,16 @@ echo 'نشست پایان یافت.';
 ```php
 require_once plugin_dir_path(__FILE__) . 'zarincall/services/connection-check.php';
 
-$result = zarincall_connection_check();
-if (!$result['success']) {
-    wp_die(esc_html($result['message']));
+$result = zarincall_v2_connection_check();
+if (!$result['R_Success']) {
+    wp_die(esc_html($result['R_Message'] ?? $result['R_Error'] ?? ''));
 }
 echo 'سرور در دسترس است.';
 ```
 
 <div dir="rtl">
 
-خروجی `data` یک متن است که با `ok` شروع می‌شود: `ok-639337525814345107`
+پاسخ سرور فقط یک متن است که با `ok` شروع می‌شود و SDK آن را در `R_Message` می‌گذارد؛ مثل `ok-639337525814345107`.
 
 نکته‌ها:
 
@@ -337,21 +377,25 @@ echo 'سرور در دسترس است.';
 ```php
 require_once plugin_dir_path(__FILE__) . 'zarincall/services/message-send.php';
 
-$result = zarincall_message_send_get('A7C41E52-90D3-4B6F-8E15-3D2F60B9C874', '09120000000');
-if (!$result['success']) {
-    wp_die(esc_html($result['message']));
+$result = zarincall_v2_message_send_get('A7C41E52-90D3-4B6F-8E15-3D2F60B9C874', '09120000000');
+if (!$result['R_Success']) {
+    wp_die(esc_html($result['R_Message'] ?? $result['R_Error'] ?? ''));
 }
-$msg_id = $result['data']['MsgID'];
+$msg_id = $result['MsgID'];
 ```
 
 <div dir="rtl">
 
-نمونه خروجی `data`:
+نمونه‌ی خروجی:
 
 </div>
 
 ```json
 {
+  "R_Success": true,
+  "R_Code": 200,
+  "R_Error": null,
+  "R_Message": null,
   "MsgID": "C35F08B6-1D7E-4A92-B4F0-68E9A2D5137C"
 }
 ```
@@ -377,21 +421,25 @@ $msg_id = $result['data']['MsgID'];
 ```php
 require_once plugin_dir_path(__FILE__) . 'zarincall/services/message-send.php';
 
-$result = zarincall_message_send('A7C41E52-90D3-4B6F-8E15-3D2F60B9C874', ['09120000000', '02100000000']);
-if (!$result['success']) {
-    wp_die(esc_html($result['message']));
+$result = zarincall_v2_message_send('A7C41E52-90D3-4B6F-8E15-3D2F60B9C874', ['09120000000', '02100000000']);
+if (!$result['R_Success']) {
+    wp_die(esc_html($result['R_Message'] ?? $result['R_Error'] ?? ''));
 }
-$msg_id = $result['data']['MsgID'];
+$msg_id = $result['MsgID'];
 ```
 
 <div dir="rtl">
 
-نمونه خروجی `data`:
+نمونه‌ی خروجی:
 
 </div>
 
 ```json
 {
+  "R_Success": true,
+  "R_Code": 200,
+  "R_Error": null,
+  "R_Message": null,
   "MsgID": "C35F08B6-1D7E-4A92-B4F0-68E9A2D5137C"
 }
 ```
@@ -420,21 +468,25 @@ $msg_id = $result['data']['MsgID'];
 ```php
 require_once plugin_dir_path(__FILE__) . 'zarincall/services/message-send-ivc.php';
 
-$result = zarincall_message_send_ivc_get('A7C41E52-90D3-4B6F-8E15-3D2F60B9C874', '09120000000', 5, 'درخواست شما ثبت شد.');
-if (!$result['success']) {
-    wp_die(esc_html($result['message']));
+$result = zarincall_v2_message_send_ivc_get('A7C41E52-90D3-4B6F-8E15-3D2F60B9C874', '09120000000', 5, 'درخواست شما ثبت شد.');
+if (!$result['R_Success']) {
+    wp_die(esc_html($result['R_Message'] ?? $result['R_Error'] ?? ''));
 }
-$msg_id = $result['data']['MsgID'];
+$msg_id = $result['MsgID'];
 ```
 
 <div dir="rtl">
 
-نمونه خروجی `data`:
+نمونه‌ی خروجی:
 
 </div>
 
 ```json
 {
+  "R_Success": true,
+  "R_Code": 200,
+  "R_Error": null,
+  "R_Message": null,
   "MsgID": "C35F08B6-1D7E-4A92-B4F0-68E9A2D5137C"
 }
 ```
@@ -462,21 +514,25 @@ $msg_id = $result['data']['MsgID'];
 ```php
 require_once plugin_dir_path(__FILE__) . 'zarincall/services/message-send-ivc.php';
 
-$result = zarincall_message_send_ivc('A7C41E52-90D3-4B6F-8E15-3D2F60B9C874', ['09120000000', '02100000000'], 5, 'درخواست شما ثبت شد.');
-if (!$result['success']) {
-    wp_die(esc_html($result['message']));
+$result = zarincall_v2_message_send_ivc('A7C41E52-90D3-4B6F-8E15-3D2F60B9C874', ['09120000000', '02100000000'], 5, 'درخواست شما ثبت شد.');
+if (!$result['R_Success']) {
+    wp_die(esc_html($result['R_Message'] ?? $result['R_Error'] ?? ''));
 }
-$msg_id = $result['data']['MsgID'];
+$msg_id = $result['MsgID'];
 ```
 
 <div dir="rtl">
 
-نمونه خروجی `data`:
+نمونه‌ی خروجی:
 
 </div>
 
 ```json
 {
+  "R_Success": true,
+  "R_Code": 200,
+  "R_Error": null,
+  "R_Message": null,
   "MsgID": "C35F08B6-1D7E-4A92-B4F0-68E9A2D5137C"
 }
 ```
@@ -512,24 +568,28 @@ $msg_id = $result['data']['MsgID'];
 ```php
 require_once plugin_dir_path(__FILE__) . 'zarincall/services/message-send-smart.php';
 
-$result = zarincall_message_send_smart([
+$result = zarincall_v2_message_send_smart([
     ['Text' => 'سفارش شما ارسال شد.', 'Number' => '09120000000', 'Gender' => 2, 'SpeechType' => 1, 'Digit' => 5],
     ['Text' => 'نوبت شما ثبت شد.', 'Number' => '02100000000', 'Gender' => 1, 'SpeechType' => 1, 'Digit' => 5],
 ]);
-if (!$result['success']) {
-    wp_die(esc_html($result['message']));
+if (!$result['R_Success']) {
+    wp_die(esc_html($result['R_Message'] ?? $result['R_Error'] ?? ''));
 }
-$msg_ids = $result['data']['MsgIDs'];
+$msg_ids = $result['MsgIDs'];
 ```
 
 <div dir="rtl">
 
-نمونه خروجی `data`:
+نمونه‌ی خروجی:
 
 </div>
 
 ```json
 {
+  "R_Success": true,
+  "R_Code": 200,
+  "R_Error": null,
+  "R_Message": null,
   "MsgIDs": [
     "C35F08B6-1D7E-4A92-B4F0-68E9A2D5137C",
     "0E62B9D7-5A14-4F83-9C2B-D7F1386A40E5"
@@ -559,21 +619,25 @@ $msg_ids = $result['data']['MsgIDs'];
 ```php
 require_once plugin_dir_path(__FILE__) . 'zarincall/services/message-send-otp.php';
 
-$result = zarincall_message_send_otp('482915', '09120000000');
-if (!$result['success']) {
-    wp_die(esc_html($result['message']));
+$result = zarincall_v2_message_send_otp('482915', '09120000000');
+if (!$result['R_Success']) {
+    wp_die(esc_html($result['R_Message'] ?? $result['R_Error'] ?? ''));
 }
-$msg_id = $result['data']['MsgID'];
+$msg_id = $result['MsgID'];
 ```
 
 <div dir="rtl">
 
-نمونه خروجی `data`:
+نمونه‌ی خروجی:
 
 </div>
 
 ```json
 {
+  "R_Success": true,
+  "R_Code": 200,
+  "R_Error": null,
+  "R_Message": null,
   "MsgID": "C35F08B6-1D7E-4A92-B4F0-68E9A2D5137C"
 }
 ```
@@ -601,21 +665,25 @@ $msg_id = $result['data']['MsgID'];
 ```php
 require_once plugin_dir_path(__FILE__) . 'zarincall/services/message-send-otp2.php';
 
-$result = zarincall_message_send_otp2('A7C41E52-90D3-4B6F-8E15-3D2F60B9C874', '482915', '09120000000');
-if (!$result['success']) {
-    wp_die(esc_html($result['message']));
+$result = zarincall_v2_message_send_otp2('A7C41E52-90D3-4B6F-8E15-3D2F60B9C874', '482915', '09120000000');
+if (!$result['R_Success']) {
+    wp_die(esc_html($result['R_Message'] ?? $result['R_Error'] ?? ''));
 }
-$msg_id = $result['data']['MsgID'];
+$msg_id = $result['MsgID'];
 ```
 
 <div dir="rtl">
 
-نمونه خروجی `data`:
+نمونه‌ی خروجی:
 
 </div>
 
 ```json
 {
+  "R_Success": true,
+  "R_Code": 200,
+  "R_Error": null,
+  "R_Message": null,
   "MsgID": "C35F08B6-1D7E-4A92-B4F0-68E9A2D5137C"
 }
 ```
@@ -640,16 +708,31 @@ $msg_id = $result['data']['MsgID'];
 ```php
 require_once plugin_dir_path(__FILE__) . 'zarincall/services/message-delete.php';
 
-$result = zarincall_message_delete('C35F08B6-1D7E-4A92-B4F0-68E9A2D5137C');
-if (!$result['success']) {
-    wp_die(esc_html($result['message']));
+$result = zarincall_v2_message_delete('C35F08B6-1D7E-4A92-B4F0-68E9A2D5137C');
+if (!$result['R_Success']) {
+    wp_die(esc_html($result['R_Message'] ?? $result['R_Error'] ?? ''));
 }
 echo 'پیام حذف شد.';
 ```
 
 <div dir="rtl">
 
-خروجی `data` در این سرویس همیشه `null` است؛ `success` نتیجه را نشان می‌دهد.
+نمونه‌ی خروجی:
+
+</div>
+
+```json
+{
+  "R_Success": true,
+  "R_Code": 200,
+  "R_Error": null,
+  "R_Message": null
+}
+```
+
+<div dir="rtl">
+
+این سرویس فیلد نتیجه ندارد؛ نتیجه را از `R_Success` بخوانید.
 
 نکته‌ها:
 
@@ -668,22 +751,26 @@ echo 'پیام حذف شد.';
 ```php
 require_once plugin_dir_path(__FILE__) . 'zarincall/services/message-get.php';
 
-$result = zarincall_message_get('C35F08B6-1D7E-4A92-B4F0-68E9A2D5137C');
-if (!$result['success']) {
-    wp_die(esc_html($result['message']));
+$result = zarincall_v2_message_get('C35F08B6-1D7E-4A92-B4F0-68E9A2D5137C');
+if (!$result['R_Success']) {
+    wp_die(esc_html($result['R_Message'] ?? $result['R_Error'] ?? ''));
 }
-$message = $result['data']['Data'];
+$message = $result['Data'];
 echo 'موفق: ' . (int)$message['RecSuccess'] . '، ناموفق: ' . (int)$message['RecFailed'];
 ```
 
 <div dir="rtl">
 
-نمونه خروجی `data`:
+نمونه‌ی خروجی:
 
 </div>
 
 ```json
 {
+  "R_Success": true,
+  "R_Code": 200,
+  "R_Error": null,
+  "R_Message": null,
   "Data": {
     "MsgID": "C35F08B6-1D7E-4A92-B4F0-68E9A2D5137C",
     "VoiceID": "A7C41E52-90D3-4B6F-8E15-3D2F60B9C874",
@@ -721,21 +808,25 @@ echo 'موفق: ' . (int)$message['RecSuccess'] . '، ناموفق: ' . (int)$me
 ```php
 require_once plugin_dir_path(__FILE__) . 'zarincall/services/user-get-pulse.php';
 
-$result = zarincall_user_get_pulse();
-if (!$result['success']) {
-    wp_die(esc_html($result['message']));
+$result = zarincall_v2_user_get_pulse();
+if (!$result['R_Success']) {
+    wp_die(esc_html($result['R_Message'] ?? $result['R_Error'] ?? ''));
 }
-$pulse = (int)$result['data']['Pulse'];
+$pulse = (int)$result['Pulse'];
 ```
 
 <div dir="rtl">
 
-نمونه خروجی `data`:
+نمونه‌ی خروجی:
 
 </div>
 
 ```json
 {
+  "R_Success": true,
+  "R_Code": 200,
+  "R_Error": null,
+  "R_Message": null,
   "Pulse": 25000
 }
 ```
@@ -761,16 +852,31 @@ $pulse = (int)$result['data']['Pulse'];
 ```php
 require_once plugin_dir_path(__FILE__) . 'zarincall/services/user-transfer-pulse.php';
 
-$result = zarincall_user_transfer_pulse('5e8b1c70-42fa-4d39-9b06-f1a7d3c8e264', 5000, 'شارژ ماهانه');
-if (!$result['success']) {
-    wp_die(esc_html($result['message']));
+$result = zarincall_v2_user_transfer_pulse('5e8b1c70-42fa-4d39-9b06-f1a7d3c8e264', 5000, 'شارژ ماهانه');
+if (!$result['R_Success']) {
+    wp_die(esc_html($result['R_Message'] ?? $result['R_Error'] ?? ''));
 }
 echo 'اعتبار منتقل شد.';
 ```
 
 <div dir="rtl">
 
-خروجی `data` در این سرویس همیشه `null` است؛ `success` نتیجه را نشان می‌دهد.
+نمونه‌ی خروجی:
+
+</div>
+
+```json
+{
+  "R_Success": true,
+  "R_Code": 200,
+  "R_Error": null,
+  "R_Message": null
+}
+```
+
+<div dir="rtl">
+
+این سرویس فیلد نتیجه ندارد؛ نتیجه را از `R_Success` بخوانید.
 
 نکته‌ها:
 
@@ -795,23 +901,27 @@ echo 'اعتبار منتقل شد.';
 ```php
 require_once plugin_dir_path(__FILE__) . 'zarincall/services/user-sign-up.php';
 
-$result = zarincall_user_sign_up(
+$result = zarincall_v2_user_sign_up(
     '09120000000', 'zarincall.ir', null, 'نام کاربر', 'نام خانوادگی کاربر', 'نام کسب‌وکار', 'info@zarincall.ir'
 );
-if (!$result['success']) {
-    wp_die(esc_html($result['message']));
+if (!$result['R_Success']) {
+    wp_die(esc_html($result['R_Message'] ?? $result['R_Error'] ?? ''));
 }
-$user_id = $result['data']['ID'];
+$user_id = $result['ID'];
 ```
 
 <div dir="rtl">
 
-نمونه خروجی `data`:
+نمونه‌ی خروجی:
 
 </div>
 
 ```json
 {
+  "R_Success": true,
+  "R_Code": 200,
+  "R_Error": null,
+  "R_Message": null,
   "ID": "5e8b1c70-42fa-4d39-9b06-f1a7d3c8e264"
 }
 ```
@@ -837,21 +947,25 @@ $user_id = $result['data']['ID'];
 require_once plugin_dir_path(__FILE__) . 'zarincall/services/voice-upload-base64.php';
 
 $path   = plugin_dir_path(__FILE__) . 'welcome.wav';
-$result = zarincall_voice_upload_base64('welcome.wav', base64_encode(file_get_contents($path)));
-if (!$result['success']) {
-    wp_die(esc_html($result['message']));
+$result = zarincall_v2_voice_upload_base64('welcome.wav', base64_encode(file_get_contents($path)));
+if (!$result['R_Success']) {
+    wp_die(esc_html($result['R_Message'] ?? $result['R_Error'] ?? ''));
 }
-$voice_id = $result['data']['VoiceID'];
+$voice_id = $result['VoiceID'];
 ```
 
 <div dir="rtl">
 
-نمونه خروجی `data`:
+نمونه‌ی خروجی:
 
 </div>
 
 ```json
 {
+  "R_Success": true,
+  "R_Code": 200,
+  "R_Error": null,
+  "R_Message": null,
   "VoiceID": "A7C41E52-90D3-4B6F-8E15-3D2F60B9C874"
 }
 ```
@@ -875,22 +989,26 @@ $voice_id = $result['data']['VoiceID'];
 ```php
 require_once plugin_dir_path(__FILE__) . 'zarincall/services/voice-get.php';
 
-$result = zarincall_voice_get('A7C41E52-90D3-4B6F-8E15-3D2F60B9C874');
-if (!$result['success']) {
-    wp_die(esc_html($result['message']));
+$result = zarincall_v2_voice_get('A7C41E52-90D3-4B6F-8E15-3D2F60B9C874');
+if (!$result['R_Success']) {
+    wp_die(esc_html($result['R_Message'] ?? $result['R_Error'] ?? ''));
 }
-$voice = $result['data']['Data'];
+$voice = $result['Data'];
 echo esc_html($voice['Title']) . ' - ' . (int)$voice['Duration'] . ' ثانیه';
 ```
 
 <div dir="rtl">
 
-نمونه خروجی `data`:
+نمونه‌ی خروجی:
 
 </div>
 
 ```json
 {
+  "R_Success": true,
+  "R_Code": 200,
+  "R_Error": null,
+  "R_Message": null,
   "Data": {
     "VoiceID": "A7C41E52-90D3-4B6F-8E15-3D2F60B9C874",
     "AddDate": "2026-03-21T09:00:00",
@@ -924,16 +1042,31 @@ echo esc_html($voice['Title']) . ' - ' . (int)$voice['Duration'] . ' ثانیه'
 ```php
 require_once plugin_dir_path(__FILE__) . 'zarincall/services/voice-delete.php';
 
-$result = zarincall_voice_delete('A7C41E52-90D3-4B6F-8E15-3D2F60B9C874');
-if (!$result['success']) {
-    wp_die(esc_html($result['message']));
+$result = zarincall_v2_voice_delete('A7C41E52-90D3-4B6F-8E15-3D2F60B9C874');
+if (!$result['R_Success']) {
+    wp_die(esc_html($result['R_Message'] ?? $result['R_Error'] ?? ''));
 }
 echo 'فایل صوتی حذف شد.';
 ```
 
 <div dir="rtl">
 
-خروجی `data` در این سرویس همیشه `null` است؛ `success` نتیجه را نشان می‌دهد.
+نمونه‌ی خروجی:
+
+</div>
+
+```json
+{
+  "R_Success": true,
+  "R_Code": 200,
+  "R_Error": null,
+  "R_Message": null
+}
+```
+
+<div dir="rtl">
+
+این سرویس فیلد نتیجه ندارد؛ نتیجه را از `R_Success` بخوانید.
 
 نکته‌ها:
 
@@ -957,23 +1090,27 @@ echo 'فایل صوتی حذف شد.';
 ```php
 require_once plugin_dir_path(__FILE__) . 'zarincall/services/voice-list.php';
 
-$result = zarincall_voice_list();
-if (!$result['success']) {
-    wp_die(esc_html($result['message']));
+$result = zarincall_v2_voice_list();
+if (!$result['R_Success']) {
+    wp_die(esc_html($result['R_Message'] ?? $result['R_Error'] ?? ''));
 }
-foreach ($result['data']['DataList'] ?? [] as $voice) {
+foreach ($result['DataList'] ?? [] as $voice) {
     echo esc_html($voice['Title']) . '<br>';
 }
 ```
 
 <div dir="rtl">
 
-نمونه خروجی `data`:
+نمونه‌ی خروجی:
 
 </div>
 
 ```json
 {
+  "R_Success": true,
+  "R_Code": 200,
+  "R_Error": null,
+  "R_Message": null,
   "DataList": [
     {
       "VoiceID": "A7C41E52-90D3-4B6F-8E15-3D2F60B9C874",
@@ -1009,22 +1146,25 @@ foreach ($result['data']['DataList'] ?? [] as $voice) {
 ```php
 require_once plugin_dir_path(__FILE__) . 'zarincall/services/voice-download.php';
 
-$result = zarincall_voice_download('A7C41E52-90D3-4B6F-8E15-3D2F60B9C874');
-if (!$result['success']) {
-    wp_die(esc_html($result['message']));
+$result = zarincall_v2_voice_download('A7C41E52-90D3-4B6F-8E15-3D2F60B9C874');
+if (!$result['R_Success']) {
+    wp_die(esc_html($result['R_Message'] ?? $result['R_Error'] ?? ''));
 }
-$file  = $result['data'];
-$saved = wp_upload_bits($file['FileName'], null, base64_decode($file['FileByteBase64']));
+$saved = wp_upload_bits($result['FileName'], null, base64_decode($result['FileByteBase64']));
 ```
 
 <div dir="rtl">
 
-نمونه خروجی `data`:
+نمونه‌ی خروجی:
 
 </div>
 
 ```json
 {
+  "R_Success": true,
+  "R_Code": 200,
+  "R_Error": null,
+  "R_Message": null,
   "FileName": "welcome.wav",
   "FileByteBase64": "UklGRiQAAABXQVZF..."
 }
@@ -1053,21 +1193,25 @@ $saved = wp_upload_bits($file['FileName'], null, base64_decode($file['FileByteBa
 ```php
 require_once plugin_dir_path(__FILE__) . 'zarincall/services/voice-text-to-voice.php';
 
-$result = zarincall_voice_text_to_voice('پیام خوش‌آمد', 2, 'به فروشگاه ما خوش آمدید.', 7, 1);
-if (!$result['success']) {
-    wp_die(esc_html($result['message']));
+$result = zarincall_v2_voice_text_to_voice('پیام خوش‌آمد', 2, 'به فروشگاه ما خوش آمدید.', 7, 1);
+if (!$result['R_Success']) {
+    wp_die(esc_html($result['R_Message'] ?? $result['R_Error'] ?? ''));
 }
-$voice_id = $result['data']['VoiceID'];
+$voice_id = $result['VoiceID'];
 ```
 
 <div dir="rtl">
 
-نمونه خروجی `data`:
+نمونه‌ی خروجی:
 
 </div>
 
 ```json
 {
+  "R_Success": true,
+  "R_Code": 200,
+  "R_Error": null,
+  "R_Message": null,
   "VoiceID": "A7C41E52-90D3-4B6F-8E15-3D2F60B9C874",
   "VoiceBase64": null
 }
@@ -1082,7 +1226,7 @@ $voice_id = $result['data']['VoiceID'];
 
 ## ۷. سناریوهای پرکاربرد
 
-در هر سه سناریو، ورودی پیش از ارسال بررسی می‌شود، هر مرحله فقط یک فراخوانی دارد و پس از `success === false` پیام نمایش داده می‌شود و برنامه متوقف می‌شود. هیچ فراخوانی به‌صورت خودکار تکرار نمی‌شود.
+در هر سه سناریو، ورودی پیش از ارسال بررسی می‌شود، هر مرحله فقط یک فراخوانی دارد و پس از `R_Success === false` پیام نمایش داده می‌شود و برنامه متوقف می‌شود. هیچ فراخوانی به‌صورت خودکار تکرار نمی‌شود.
 
 ### سناریوی ۱: ورود با کد تایید تلفنی
 
@@ -1101,8 +1245,8 @@ add_action('wp_ajax_nopriv_my_plugin_send_otp', function () {
     $code = (string)random_int(100000, 999999);
     set_transient('my_plugin_lock_' . $id, 1, 2 * MINUTE_IN_SECONDS);
     set_transient('my_plugin_otp_' . $id, $code, 2 * MINUTE_IN_SECONDS);
-    $result = zarincall_message_send_otp($code, $number);
-    if (!$result['success']) { wp_send_json_error(esc_html($result['message'])); }
+    $result = zarincall_v2_message_send_otp($code, $number);
+    if (!$result['R_Success']) { wp_send_json_error(esc_html($result['R_Message'] ?? $result['R_Error'] ?? '')); }
     wp_send_json_success('کد تایید با تماس تلفنی ارسال شد.');
 });
 add_action('wp_ajax_nopriv_my_plugin_verify_otp', function () {
@@ -1137,20 +1281,20 @@ add_action('admin_post_my_plugin_send_voice', function () {
     $text   = sanitize_textarea_field(wp_unslash($_POST['text'] ?? ''));
     $number = sanitize_text_field(wp_unslash($_POST['number'] ?? ''));
     if ($text === '' || !preg_match('/^0\d{10}$/', $number)) { wp_die('متن یا شماره معتبر نیست.'); }
-    $voice = zarincall_voice_text_to_voice('پیام سایت', 2, $text, 7, 1); // نگه‌داری فایل: ۷ روز
-    if (!$voice['success']) { wp_die(esc_html($voice['message'])); }
-    $sent = zarincall_message_send($voice['data']['VoiceID'], [$number]);
-    if (!$sent['success']) { wp_die(esc_html($sent['message'])); }
-    update_user_meta(get_current_user_id(), 'my_plugin_msg_id', $sent['data']['MsgID']);
+    $voice = zarincall_v2_voice_text_to_voice('پیام سایت', 2, $text, 7, 1); // نگه‌داری فایل: ۷ روز
+    if (!$voice['R_Success']) { wp_die(esc_html($voice['R_Message'] ?? $voice['R_Error'] ?? '')); }
+    $sent = zarincall_v2_message_send($voice['VoiceID'], [$number]);
+    if (!$sent['R_Success']) { wp_die(esc_html($sent['R_Message'] ?? $sent['R_Error'] ?? '')); }
+    update_user_meta(get_current_user_id(), 'my_plugin_msg_id', $sent['MsgID']);
     echo 'پیام صوتی ارسال شد.';
 });
 add_action('admin_post_my_plugin_voice_status', function () {
     check_admin_referer('my_plugin_voice');
     if (!current_user_can('manage_options')) { wp_die('دسترسی غیرمجاز'); }
     $msg_id = get_user_meta(get_current_user_id(), 'my_plugin_msg_id', true);
-    $status = zarincall_message_get($msg_id);
-    if (!$status['success']) { wp_die(esc_html($status['message'])); }
-    echo 'تعداد موفق: ' . (int)$status['data']['Data']['RecSuccess'];
+    $status = zarincall_v2_message_get($msg_id);
+    if (!$status['R_Success']) { wp_die(esc_html($status['R_Message'] ?? $status['R_Error'] ?? '')); }
+    echo 'تعداد موفق: ' . (int)$status['Data']['RecSuccess'];
 });
 ```
 
@@ -1174,15 +1318,15 @@ add_action('admin_post_my_plugin_send_group', function () {
     $numbers  = preg_grep('/^0\d{10}$/', array_unique(array_map('trim', $lines)));
     if ($voice_id === '' || !$numbers) { wp_die('فایل صوتی یا شماره‌ی معتبر وارد نشده است.'); }
 
-    $balance = zarincall_user_get_pulse();
-    if (!$balance['success']) { wp_die(esc_html($balance['message'])); }
+    $balance = zarincall_v2_user_get_pulse();
+    if (!$balance['R_Success']) { wp_die(esc_html($balance['R_Message'] ?? $balance['R_Error'] ?? '')); }
 
     $minimum = 1000; // حداقل اعتبار برنامه‌ی شما به پالس
-    if ((int)$balance['data']['Pulse'] < $minimum) { wp_die('اعتبار برای ارسال گروهی کافی نیست.'); }
+    if ((int)$balance['Pulse'] < $minimum) { wp_die('اعتبار برای ارسال گروهی کافی نیست.'); }
 
-    $sent = zarincall_message_send($voice_id, $numbers);
-    if (!$sent['success']) { wp_die(esc_html($sent['message'])); }
-    echo 'ارسال گروهی ثبت شد. شناسه‌ی پیام: ' . esc_html($sent['data']['MsgID']);
+    $sent = zarincall_v2_message_send($voice_id, $numbers);
+    if (!$sent['R_Success']) { wp_die(esc_html($sent['R_Message'] ?? $sent['R_Error'] ?? '')); }
+    echo 'ارسال گروهی ثبت شد. شناسه‌ی پیام: ' . esc_html($sent['MsgID']);
 });
 ```
 
@@ -1199,8 +1343,8 @@ add_action('admin_post_my_plugin_send_group', function () {
 ```php
 require_once plugin_dir_path(__FILE__) . 'zarincall/services/connection-check.php';
 
-$result = zarincall_connection_check();
-echo esc_html($result['success'] ? 'سرور در دسترس است.' : $result['message']);
+$result = zarincall_v2_connection_check();
+echo esc_html($result['R_Success'] ? 'سرور در دسترس است.' : $result['R_Message'] ?? $result['R_Error'] ?? '');
 ```
 
 <div dir="rtl">
@@ -1227,11 +1371,11 @@ add_action('admin_init', function () {
         return;
     }
     check_admin_referer('my_plugin_check');
-    $result = zarincall_user_get_pulse();
-    $text   = $result['success']
-        ? 'کلید معتبر است. مانده‌ی اعتبار: ' . (int)$result['data']['Pulse']
-        : $result['message'] . ' (کد ' . $result['code'] . ')';
-    add_settings_error('my_plugin', 'zarincall_check', esc_html($text), $result['success'] ? 'success' : 'error');
+    $result = zarincall_v2_user_get_pulse();
+    $text   = $result['R_Success']
+        ? 'کلید معتبر است. مانده‌ی اعتبار: ' . (int)$result['Pulse']
+        : ($result['R_Message'] ?? $result['R_Error'] ?? '') . ' (کد ' . $result['R_Code'] . ')';
+    add_settings_error('my_plugin', 'zarincall_check', esc_html($text), $result['R_Success'] ? 'success' : 'error');
 });
 ```
 
@@ -1241,13 +1385,13 @@ add_action('admin_init', function () {
 
 ## ۹. مدیریت خطا
 
-فقط `success` را بررسی کنید:
+فقط `R_Success` را بررسی کنید:
 
-- مقدار `success = true` یعنی پاسخ پردازش شده و قابل استفاده است و نتیجه در `data` قرار دارد.
-- هر مقدار دیگری یعنی درخواست ناموفق بوده است؛ دلیل در `message` و معادل عددی همان دلیل در `code` است.
-- مقدار `code = 403` یعنی مشکل کلید یا محدودیت IP آن.
+- مقدار `R_Success = true` یعنی سرویس موفق بوده و فیلدهای نتیجه قابل استفاده‌اند.
+- هر مقدار دیگری یعنی درخواست ناموفق بوده است؛ دلیل در `R_Message` یا `R_Error` و کد آن در `R_Code` است.
+- مقدار `R_Code = 403` یعنی مشکل کلید یا محدودیت IP آن.
 
-کد HTTP در خروجی این SDK وجود ندارد و همه‌ی پاسخ‌ها، حتی ۴۰۳، با همان قالب چهارکلیدی برمی‌گردند.
+پاسخ سرور با هر کد HTTP، حتی ۴۰۳، با همین ساختار برمی‌گردد.
 
 | خطای رایج | راه‌حل |
 |---|---|
@@ -1257,7 +1401,7 @@ add_action('admin_init', function () {
 | افزونه‌ی امنیتی درخواست خروجی را مسدود می‌کند | دامنه‌ی `ws.zarincall.ir` را در آن افزونه مجاز کنید |
 | اعتبار حساب کافی نیست | مانده‌ی اعتبار را پیش از ارسال با `User/GetPulse` یا در `https://my.zarincall.ir` بررسی کنید |
 
-> **از حلقه‌ی بی‌نهایت پرهیز کنید.** اگر پاسخ `success` نبود، دوباره تلاش نکنید. حلقه‌ی مدیریت‌نشده هم منابع سرور را مصرف می‌کند و هم برای شما هزینه دارد.
+> **از حلقه‌ی بی‌نهایت پرهیز کنید.** اگر درخواست موفق نبود، دوباره تلاش نکنید. حلقه‌ی مدیریت‌نشده هم منابع سرور را مصرف می‌کند و هم برای شما هزینه دارد.
 
 ## ۱۰. نکات امنیتی و عملیاتی وردپرس
 
@@ -1267,7 +1411,7 @@ add_action('admin_init', function () {
 - پس از تحویل پروژه کلید را حذف کنید تا مالک سایت کلید خودش را بسازد؛ مسئولیت تماس‌ها با مالک کلید است.
 - روی فرم‌ها قفل ضد ارسال دوباره بگذارید.
 - ورودی کاربر را پیش از ارسال با توابع <code dir="ltr">sanitize_*</code> وردپرس پاک‌سازی و قالب آن را بررسی کنید.
-- همه‌ی توابع داخل `function_exists` تعریف شده‌اند تا با افزونه‌های دیگری که همین SDK را دارند تداخل نکنند. در این حالت ثابت‌های تنظیمات نیز میان آن افزونه‌ها مشترک است؛ به همین دلیل تعریف کلید در `wp-config.php` توصیه می‌شود.
+- نام توابع نسخه‌ی 2 با `zarincall_v2` شروع می‌شود و همه داخل `function_exists` تعریف شده‌اند؛ پس افزونه‌ی شما کنار افزونه‌های دیگری که همین SDK یا نسخه‌ی 1 آن را دارند درست کار می‌کند. ثابت‌های تنظیمات میان آن افزونه‌ها مشترک است؛ به همین دلیل تعریف کلید در `wp-config.php` توصیه می‌شود.
 
 ## ۱۱. پشتیبانی و منابع
 

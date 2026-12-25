@@ -4,7 +4,7 @@
  * فهرست فایل‌های صوتی
  *
  * @package  ZARINCALL
- * @version  1.1.0
+ * @version  2.0.0
  * @link     https://www.zarincall.ir
  */
 
@@ -12,7 +12,7 @@ defined('ABSPATH') || exit;
 
 require_once __DIR__ . '/../core.php';
 
-if (!function_exists('zarincall_voice_list')) {
+if (!function_exists('zarincall_v2_voice_list')) {
     /**
      * فهرست صفحه‌بندی‌شده‌ی فایل‌های صوتی حساب
      *
@@ -23,9 +23,9 @@ if (!function_exists('zarincall_voice_list')) {
      * @param int         $page_size     تعداد در هر صفحه؛ پیش‌فرض 100
      * @param string|null $search        کلیدواژه‌ی جستجو؛ اختیاری
      * @param int         $timeout       مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
-     * @return array فهرست فایل‌های صوتی در $result['data']['DataList']
+     * @return array فهرست فایل‌های صوتی در $result['DataList']
      */
-    function zarincall_voice_list(
+    function zarincall_v2_voice_list(
         $add_date_from = null,
         $add_date_to = null,
         $voice_status = null,
@@ -34,7 +34,7 @@ if (!function_exists('zarincall_voice_list')) {
         $search = null,
         $timeout = ZARINCALL_TIMEOUT
     ) {
-        return zarincall_request('https://ws.zarincall.ir/apiv2/Voice/List', [
+        return zarincall_v2_request('https://ws.zarincall.ir/apiv2/Voice/List', [
             'AddDateFrom' => $add_date_from,
             'AddDateTo'   => $add_date_to,
             'VoiceStatus' => $voice_status === null ? null : (int)$voice_status,

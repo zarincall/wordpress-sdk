@@ -4,7 +4,7 @@
  * ثبت‌نام کاربر
  *
  * @package  ZARINCALL
- * @version  1.1.0
+ * @version  2.0.0
  * @link     https://www.zarincall.ir
  */
 
@@ -12,7 +12,7 @@ defined('ABSPATH') || exit;
 
 require_once __DIR__ . '/../core.php';
 
-if (!function_exists('zarincall_user_sign_up')) {
+if (!function_exists('zarincall_v2_user_sign_up')) {
     /**
      * ثبت‌نام کاربر زیرمجموعه‌ی کسب‌وکار
      *
@@ -24,9 +24,9 @@ if (!function_exists('zarincall_user_sign_up')) {
      * @param string|null $company    نام شرکت یا کسب‌وکار؛ اختیاری
      * @param string|null $email      نشانی ایمیل؛ اختیاری
      * @param int         $timeout    مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
-     * @return array شناسه‌ی کاربر در $result['data']['ID']
+     * @return array شناسه‌ی کاربر در $result['ID']
      */
-    function zarincall_user_sign_up(
+    function zarincall_v2_user_sign_up(
         $mobile,
         $domain = null,
         $owner_code = null,
@@ -36,7 +36,7 @@ if (!function_exists('zarincall_user_sign_up')) {
         $email = null,
         $timeout = ZARINCALL_TIMEOUT
     ) {
-        return zarincall_request('https://ws.zarincall.ir/apiv2/User/SignUp', [
+        return zarincall_v2_request('https://ws.zarincall.ir/apiv2/User/SignUp', [
             'Mobile'    => (string)$mobile,
             'Domain'    => $domain,
             'OwnerCode' => $owner_code,

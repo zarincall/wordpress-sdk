@@ -4,7 +4,7 @@
  * ارسال پیام صوتی تعاملی
  *
  * @package  ZARINCALL
- * @version  1.1.0
+ * @version  2.0.0
  * @link     https://www.zarincall.ir
  */
 
@@ -12,7 +12,7 @@ defined('ABSPATH') || exit;
 
 require_once __DIR__ . '/../core.php';
 
-if (!function_exists('zarincall_message_send_ivc')) {
+if (!function_exists('zarincall_v2_message_send_ivc')) {
     /**
      * تماس تعاملی با دریافت عدد از مخاطب و ارسال پیامک
      *
@@ -21,11 +21,11 @@ if (!function_exists('zarincall_message_send_ivc')) {
      * @param int    $digit    عددی که مخاطب شماره‌گیری می‌کند
      * @param string $sms      متن پیامک تعاملی
      * @param int    $timeout  مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
-     * @return array شناسه‌ی پیام در $result['data']['MsgID']
+     * @return array شناسه‌ی پیام در $result['MsgID']
      */
-    function zarincall_message_send_ivc($voice_id, $numbers, $digit, $sms, $timeout = ZARINCALL_TIMEOUT)
+    function zarincall_v2_message_send_ivc($voice_id, $numbers, $digit, $sms, $timeout = ZARINCALL_TIMEOUT)
     {
-        return zarincall_request('https://ws.zarincall.ir/apiv2/Message/SendIVC', [
+        return zarincall_v2_request('https://ws.zarincall.ir/apiv2/Message/SendIVC', [
             'VoiceId' => (string)$voice_id,
             'Numbers' => array_values((array)$numbers),
             'Digit'   => (int)$digit,
@@ -34,7 +34,7 @@ if (!function_exists('zarincall_message_send_ivc')) {
     }
 }
 
-if (!function_exists('zarincall_message_send_ivc_get')) {
+if (!function_exists('zarincall_v2_message_send_ivc_get')) {
     /**
      * تماس تعاملی با متد GET
      *
@@ -45,11 +45,11 @@ if (!function_exists('zarincall_message_send_ivc_get')) {
      * @param int         $digit    عددی که مخاطب شماره‌گیری می‌کند
      * @param string|null $sms      متن پیامک تعاملی؛ اختیاری
      * @param int         $timeout  مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
-     * @return array شناسه‌ی پیام در $result['data']['MsgID']
+     * @return array شناسه‌ی پیام در $result['MsgID']
      */
-    function zarincall_message_send_ivc_get($voice_id, $numbers, $digit, $sms = null, $timeout = ZARINCALL_TIMEOUT)
+    function zarincall_v2_message_send_ivc_get($voice_id, $numbers, $digit, $sms = null, $timeout = ZARINCALL_TIMEOUT)
     {
-        return zarincall_send('GET', 'https://ws.zarincall.ir/apiv2/Message/SendIVC', [
+        return zarincall_v2_send('GET', 'https://ws.zarincall.ir/apiv2/Message/SendIVC', [
             'apikey'  => ZARINCALL_TOKEN,
             'voiceId' => (string)$voice_id,
             'numbers' => (string)$numbers,

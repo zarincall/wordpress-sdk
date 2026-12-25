@@ -4,7 +4,7 @@
  * نمونه استفاده داخل افزونه — این فایل را در افزونه‌ی خود کپی نکنید؛ فقط الگوی آن را ببینید
  *
  * @package  ZARINCALL
- * @version  1.1.0
+ * @version  2.0.0
  * @link     https://www.zarincall.ir
  */
 
@@ -32,10 +32,10 @@ add_action('admin_post_my_plugin_send_otp', function () {
     $code = (string)random_int(100000, 999999);
     set_transient('my_plugin_otp_' . md5($number), $code, 2 * MINUTE_IN_SECONDS);
 
-    $result = zarincall_message_send_otp($code, $number);
+    $result = zarincall_v2_message_send_otp($code, $number);
 
-    if (!$result['success']) {
-        wp_die(esc_html($result['message']) . ' (code: ' . (int)$result['code'] . ')');
+    if (!$result['R_Success']) {
+        wp_die(esc_html($result['R_Message'] ?? $result['R_Error'] ?? '') . ' (R_Code: ' . (int)$result['R_Code'] . ')');
     }
 
     echo 'کد تایید با تماس تلفنی ارسال شد.';

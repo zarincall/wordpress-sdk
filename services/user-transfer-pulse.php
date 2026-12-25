@@ -4,7 +4,7 @@
  * انتقال اعتبار به کاربر
  *
  * @package  ZARINCALL
- * @version  1.1.0
+ * @version  2.0.0
  * @link     https://www.zarincall.ir
  */
 
@@ -12,7 +12,7 @@ defined('ABSPATH') || exit;
 
 require_once __DIR__ . '/../core.php';
 
-if (!function_exists('zarincall_user_transfer_pulse')) {
+if (!function_exists('zarincall_v2_user_transfer_pulse')) {
     /**
      * انتقال پالس از حساب کسب‌وکار به کاربر زیرمجموعه
      *
@@ -20,11 +20,11 @@ if (!function_exists('zarincall_user_transfer_pulse')) {
      * @param int    $pulse_amount مقدار پالس برای انتقال
      * @param string $description  شرح انتقال
      * @param int    $timeout      مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
-     * @return array این سرویس فیلد نتیجه ندارد؛ موفق بودن آن در $result['success'] است
+     * @return array این سرویس فیلد نتیجه ندارد؛ موفق بودن آن در $result['R_Success'] است
      */
-    function zarincall_user_transfer_pulse($user_id, $pulse_amount, $description, $timeout = ZARINCALL_TIMEOUT)
+    function zarincall_v2_user_transfer_pulse($user_id, $pulse_amount, $description, $timeout = ZARINCALL_TIMEOUT)
     {
-        return zarincall_request('https://ws.zarincall.ir/apiv2/User/TransferPulse', [
+        return zarincall_v2_request('https://ws.zarincall.ir/apiv2/User/TransferPulse', [
             'UserID'      => (string)$user_id,
             'PulseAmount' => (int)$pulse_amount,
             'Description' => (string)$description,

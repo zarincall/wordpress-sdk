@@ -4,7 +4,7 @@
  * تبدیل متن به فایل صوتی
  *
  * @package  ZARINCALL
- * @version  1.1.0
+ * @version  2.0.0
  * @link     https://www.zarincall.ir
  */
 
@@ -12,7 +12,7 @@ defined('ABSPATH') || exit;
 
 require_once __DIR__ . '/../core.php';
 
-if (!function_exists('zarincall_voice_text_to_voice')) {
+if (!function_exists('zarincall_v2_voice_text_to_voice')) {
     /**
      * ساخت فایل صوتی از متن با گوینده‌ی آقا یا خانم
      *
@@ -22,11 +22,11 @@ if (!function_exists('zarincall_voice_text_to_voice')) {
      * @param int    $save_days   مدت نگه‌داری فایل به روز؛ 0 یعنی فقط تبدیل
      * @param int    $speech_type موتور تبدیل: هوش مصنوعی 1، نسل قبل 2
      * @param int    $timeout     مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
-     * @return array فایل صوتی در $result['data']['VoiceID'] و $result['data']['VoiceBase64']
+     * @return array فایل صوتی در $result['VoiceID'] و $result['VoiceBase64']
      */
-    function zarincall_voice_text_to_voice($title, $gender, $text, $save_days, $speech_type, $timeout = ZARINCALL_TIMEOUT)
+    function zarincall_v2_voice_text_to_voice($title, $gender, $text, $save_days, $speech_type, $timeout = ZARINCALL_TIMEOUT)
     {
-        return zarincall_request('https://ws.zarincall.ir/apiv2/Voice/TextToVoice', [
+        return zarincall_v2_request('https://ws.zarincall.ir/apiv2/Voice/TextToVoice', [
             'Title'      => (string)$title,
             'Gender'     => (int)$gender,
             'Text'       => (string)$text,
